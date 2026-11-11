@@ -76,6 +76,7 @@ class AdminEditShopActivity : BaseActivity() {
         binding.etPhoneNumber.setText(intent.getStringExtra("PHONE"))
         binding.etAddress.setText(intent.getStringExtra("SHOP_ADDRESS"))
         binding.etDiscount.setText(intent.getStringExtra("DISCOUNT"))
+        binding.etPreviousBalance.setText(intent.getStringExtra("PreviousBalance"))
 
         val areaId = intent.getIntExtra("AREA_ID", 0)
         binding.etArea.setText(areaId.toString())
@@ -285,6 +286,11 @@ class AdminEditShopActivity : BaseActivity() {
         val type = "PUT"
         val method = type.toRequestBody()
 
+        var previousBalance="0".toRequestBody()
+        if(!binding.etPreviousBalance.text.toString().isEmpty()){
+            previousBalance = binding.etPreviousBalance.text.toString().trim().toRequestBody()
+        }
+
 //        AppUtil.startLoader(this)
 //        viewModel.updateShop(shopId, name, contact, phone, address, discount, active, imagePart,method).observe(this) { response ->
 //            AppUtil.stopLoader()
@@ -304,7 +310,7 @@ class AdminEditShopActivity : BaseActivity() {
 
         AppUtil.startLoader(this)
         viewModel.updateShop(
-            shopId, name, contact, phone, address, discount, active, imagePart,method).observe(this) { apiResponse ->
+            shopId, name, contact, phone, address, discount, active, imagePart,method,previousBalance).observe(this) { apiResponse ->
                 AppUtil.stopLoader()
                 when (apiResponse.status) {
                     com.example.unitedpoultry.network.Status.SUCCESS -> {

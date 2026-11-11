@@ -91,6 +91,7 @@ class AdminShopDetailsActivity : BaseActivity() {
             intent.putExtra("IS_ACTIVE", shop.is_active)
             intent.putExtra("AREA_ID", shop.area_id)
             intent.putExtra("IMAGE", shop.image)
+            intent.putExtra("PreviousBalance", shop.previous_balance)
 
             editLauncher.launch(intent)
 

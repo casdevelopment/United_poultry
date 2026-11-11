@@ -83,9 +83,10 @@ class Repository(private val api: ApiInterface) {
         address: RequestBody? = null,
         discount: RequestBody? = null,
         isActive: RequestBody? = null,
-        image: MultipartBody.Part? = null
+        image: MultipartBody.Part? = null,
+        previousBalance: RequestBody? = null
     ): Response<BaseResponse<Any>> {
-        return api.addShop(name, contactPerson, phoneNumber, areaId, address, discount, isActive, image)
+        return api.addShop(name, contactPerson, phoneNumber, areaId, address, discount, isActive, image,previousBalance)
     }
 
 
@@ -105,11 +106,12 @@ class Repository(private val api: ApiInterface) {
         discount: RequestBody? = null,
         isActive: RequestBody? = null,
         image: MultipartBody.Part? = null,
-        method: RequestBody
+        method: RequestBody,
+        previousBalance: RequestBody? = null,
     ): Response<BaseResponse<Any>> {
         return api.updateShop(
             shopId, name, contactPerson, phoneNumber,
-            address, discount, isActive, image ,method
+            address, discount, isActive, image ,method,previousBalance
         )
     }
 

@@ -11,6 +11,7 @@ data class ShopDetailsResponseModel(
     val address: String,
     val image: String?,
     val discount_per_petti: String,
+    val previous_balance: String,
     val is_active: Boolean,
     val area: AreaModel?
 )

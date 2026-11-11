@@ -157,6 +157,7 @@ class AdminAddNewShopActivity : BaseActivity() {
         binding.etDiscountError.visibility = View.GONE
         binding.etImageError.visibility = View.GONE
 
+
         // Shop name
 
         val shopName = binding.etShopName.text.toString().trim()
@@ -251,6 +252,12 @@ class AdminAddNewShopActivity : BaseActivity() {
 
         val discount = discountValue.toRequestBody()
 
+        var previousBalance="0".toRequestBody()
+        if(!binding.etPreviousBalance.text.toString().isEmpty()){
+            previousBalance = binding.etPreviousBalance.text.toString().trim().toRequestBody()
+        }
+
+
         val active = isActive.toRequestBody()
 
 //        val imagePart = selectedImageFile?.let {
@@ -269,7 +276,7 @@ class AdminAddNewShopActivity : BaseActivity() {
         }
 
         AppUtil.startLoader(this)
-        viewModel.addShop(name, contactPerson, phoneNumber, areaId, address, discount, active, imagePart)
+        viewModel.addShop(name, contactPerson, phoneNumber, areaId, address, discount, active, imagePart,previousBalance)
             .observe(this) { apiResponse ->
                 AppUtil.stopLoader()
                 when (apiResponse.status) {

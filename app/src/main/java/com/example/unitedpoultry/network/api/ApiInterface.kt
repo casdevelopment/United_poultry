@@ -91,7 +91,8 @@ interface ApiInterface {
         @Part("address") address: RequestBody? = null,
         @Part("discount_per_petti") discount: RequestBody? = null,
         @Part("is_active") isActive: RequestBody? = null,
-        @Part image: MultipartBody.Part? = null
+        @Part image: MultipartBody.Part? = null,
+        @Part ("previous_balance") previousBalance: RequestBody? = null,
     ): Response<BaseResponse<Any>>
 
 
@@ -112,7 +113,8 @@ interface ApiInterface {
         @Part("discount_per_petti") discount: RequestBody? = null,
         @Part("is_active") isActive: RequestBody? = null,
         @Part image: MultipartBody.Part? = null,
-        @Part("_method") method: RequestBody
+        @Part("_method") method: RequestBody,
+        @Part ("previous_balance") previousBalance: RequestBody? = null,
     ): Response<BaseResponse<Any>>
 
 
