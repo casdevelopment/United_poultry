@@ -3,6 +3,7 @@ package com.example.unitedpoultry.RiderDashBoard.fragments
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.text.InputFilter
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -81,8 +82,28 @@ class HomeFragment : Fragment() {
         showData()
         onclick()
         setupRecyclerViews()
+        limitReturnTrayFields()
 
 
+    }
+
+    // 1 peti = 12 trays, so a tray field can hold at most 11; anything more is entered as peti.
+    private fun limitReturnTrayFields() {
+        val maxTrayFilter = InputFilter { source, start, end, dest, dstart, dend ->
+            val newText = dest.substring(0, dstart) + source.subSequence(start, end) + dest.substring(dend)
+            if (newText.isEmpty() || (newText.toIntOrNull() ?: Int.MAX_VALUE) <= MAX_TRAYS) null else ""
+        }
+        listOf(binding.etSabutTrayQuantity, binding.etMelaTrayQuantity, binding.etTootaTrayQuantity).forEach {
+            it.filters = it.filters + maxTrayFilter
+        }
+    }
+
+    private fun totalTrays(petiText: String, trayText: String): Int =
+        (petiText.toIntOrNull() ?: 0) * TRAYS_PER_PETI + (trayText.toIntOrNull() ?: 0)
+
+    private companion object {
+        const val TRAYS_PER_PETI = 12
+        const val MAX_TRAYS = TRAYS_PER_PETI - 1
     }
 
 
@@ -288,57 +309,28 @@ class HomeFragment : Fragment() {
 
         binding.btSaveReturn.setOnClickListener {
             val eggReturnModel=EggReturnModel()
-            val traySabutText = binding.etSabutTrayQuantity.text.toString()
-            val trayMelaText = binding.etMelaTrayQuantity.text.toString()
-            val trayTootaText = binding.etTootaTrayQuantity.text.toString()
-            val liquidText = binding.etLiquidQuantity.text.toString()
+            // Peti is converted to trays (1 peti = 12 trays); only tray is sent.
+            val sabutTrays = totalTrays(binding.etSabutPetiQuantity.text.toString(), binding.etSabutTrayQuantity.text.toString())
+            val melaTrays = totalTrays(binding.etMelaPetiQuantity.text.toString(), binding.etMelaTrayQuantity.text.toString())
+            val tootaTrays = totalTrays(binding.etTootaPetiQuantity.text.toString(), binding.etTootaTrayQuantity.text.toString())
+            val liquidText = binding.etLiquidQuantity.text.toString().trim()
+            val liquidKg = liquidText.toDoubleOrNull() ?: 0.0
 
-            if (traySabutText.isEmpty() && trayMelaText.isEmpty() && trayTootaText.isEmpty() && liquidText.isEmpty() ) {
+            if (sabutTrays <= 0 && melaTrays <= 0 && tootaTrays <= 0 && liquidKg <= 0.0) {
                 showToast("Please enter quantity")
-            }else{
+            } else {
+                eggReturnModel.sabut = EggType()
+                eggReturnModel.mela = EggType()
+                eggReturnModel.toota = EggType()
+                eggReturnModel.liquid = EggType()
 
+                if (sabutTrays > 0) eggReturnModel.sabut?.tray = sabutTrays.toString()
+                if (melaTrays > 0) eggReturnModel.mela?.tray = melaTrays.toString()
+                if (tootaTrays > 0) eggReturnModel.toota?.tray = tootaTrays.toString()
+                if (liquidKg > 0.0) eggReturnModel.liquid?.kg = liquidText
 
-                if (eggReturnModel.sabut == null) {
-                    eggReturnModel.sabut = EggType()
-                }
-
-                if (traySabutText.isNotEmpty()) {
-                    eggReturnModel.sabut?.tray = traySabutText
-                }
-
-
-                if (eggReturnModel.mela == null) {
-                    eggReturnModel.mela = EggType()
-                }
-
-                if (trayMelaText.isNotEmpty()) {
-                    eggReturnModel.mela?.tray = trayMelaText
-                }
-
-
-
-                if (eggReturnModel.toota == null) {
-                    eggReturnModel.toota = EggType()
-                }
-
-                if (trayTootaText.isNotEmpty()) {
-                    eggReturnModel.toota?.tray = trayTootaText
-                }
-
-                if (eggReturnModel.liquid == null) {
-                    eggReturnModel.liquid = EggType()
-                }
-
-                if (liquidText.isNotEmpty()) {
-                    eggReturnModel.liquid?.kg = liquidText
-                }
-
-
-
+                returnEggApi(eggReturnModel)
             }
-
-
-            returnEggApi(eggReturnModel)
 
         }
 
@@ -597,6 +589,9 @@ class HomeFragment : Fragment() {
                     binding.etSabutTrayQuantity.setText("")
                     binding.etMelaTrayQuantity.setText("")
                     binding.etTootaTrayQuantity.setText("")
+                    binding.etSabutPetiQuantity.setText("")
+                    binding.etMelaPetiQuantity.setText("")
+                    binding.etTootaPetiQuantity.setText("")
                     binding.etLiquidQuantity.setText("")
 
                 }
