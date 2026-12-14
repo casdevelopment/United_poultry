@@ -1,186 +1,253 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:id="@+id/rootLayout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/riderdashboardonlinebackground">
+        android:fillViewport="true"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto">
 
 
-    <LinearLayout
-        android:id="@+id/tLayout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:orientation="horizontal"
-        android:layout_marginTop="15dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.05">
-
-        <ImageView
-            android:id="@+id/backArrow"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:src="@drawable/backarrowwhitevector"
-            android:contentDescription="Back"
-            android:layout_marginStart="10dp"
-            />
-
-        <TextView
-            android:id="@+id/tvAreaName"
-            android:layout_width="wrap_content"
+        <FrameLayout
+            android:id="@+id/topPortion"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="20dp"
-            android:fontFamily="@font/poppins"
-            android:text="Gulburg"
-            android:textColor="@color/white"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+            android:background="@color/transparent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
 
-    </LinearLayout>
+            <ImageView
+                android:id="@+id/bgImage"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/bgfull" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="10dp"
+                android:layout_marginTop="25dp"
+                android:gravity="center_vertical"
+                >
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/backArrow"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    app:cardCornerRadius="12dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginEnd="10dp"
+                    app:cardElevation="0dp"
+                    android:background="@drawable/square_white"
+                    android:backgroundTint="@color/ice_blue15"
+                    android:layout_gravity="center">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/singlearrow"
+                        app:tint="@color/white"
+                        android:layout_gravity="center"/>
+                </androidx.cardview.widget.CardView>
+
+                <TextView
+                    android:id="@+id/tvAreaName"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins"
+                    android:text="Shops"
+                    android:textColor="@color/white"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/capsuleLayout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="7dp"
+                    android:paddingBottom="7dp"
+                    android:paddingStart="5dp"
+                    android:paddingEnd="5dp"
+                    android:background="@drawable/capsule_bg_white"
+                    android:layout_gravity="center">
 
 
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/searchLayout"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginEnd="10dp"
+                    <TextView
+                        android:id="@+id/capsuleText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Shops Assigned"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/white"
+                        android:layout_marginStart="6dp"
+                        android:layout_gravity="center_vertical"/>
+                </LinearLayout>
 
-        app:boxBackgroundMode="outline"
-        app:boxCornerRadiusTopStart="16dp"
-        app:boxCornerRadiusTopEnd="16dp"
-        app:boxCornerRadiusBottomStart="16dp"
-        app:boxCornerRadiusBottomEnd="16dp"
-        app:boxStrokeWidth="1dp"
-        app:boxStrokeColor="@color/white"
-        app:boxBackgroundColor="@color/primary20"
-        app:hintEnabled="false"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tLayout"
-        android:layout_marginTop="110dp">
+            </LinearLayout>
 
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/etSearch"
+
+
+
+        </FrameLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/searchLayout"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
+                app:boxBackgroundMode="outline"
+                app:boxCornerRadiusTopStart="16dp"
+                app:boxCornerRadiusTopEnd="16dp"
+                app:boxCornerRadiusBottomStart="16dp"
+                app:boxCornerRadiusBottomEnd="16dp"
+                app:boxStrokeWidth="1dp"
+                app:boxStrokeColor="@color/primary"
+                app:boxBackgroundColor="@color/primary20"
+                app:hintEnabled="false"
+                app:layout_constraintTop_toBottomOf="@id/topPortion"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="10dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etSearch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Search Shops..."
+                    android:padding="10dp"
+                    android:textColor="@color/black"
+                    android:textColorHint="@color/black44"
+                    android:background="@null"
+                    android:singleLine="true"
+                    android:textSize="14dp"
+                    android:drawableStart="@drawable/searchsvg"
+                    android:drawablePadding="10dp"/>
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+        <View
+            android:id="@+id/view"
             android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:background="@color/brown"
+            android:elevation="2dp"
+            android:layout_margin="10dp"
+            app:layout_constraintTop_toBottomOf="@id/searchLayout"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <LinearLayout
+            android:id="@+id/filterLayoutTime"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:hint="Search records"
-            android:padding="14dp"
-            android:textColor="@color/black"
-            android:textColorHint="@color/black44"
-            android:background="@null"
-            android:singleLine="true"
-            android:drawableStart="@drawable/searchvector"
-            android:drawablePadding="10dp"/>
+            android:layout_margin="10dp"
+            android:orientation="horizontal"
+            android:padding="10dp"
+            android:weightSum="3"
+            app:layout_constraintTop_toBottomOf="@id/view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
 
-    </com.google.android.material.textfield.TextInputLayout>
+            <TextView
+                android:layout_height="wrap_content"
+                android:id="@+id/filterAll"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:padding="7dp"
+                android:text="All"
+                android:gravity="center"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:textColor="@color/white"
+                android:background="@drawable/filter_bg_selected"/>
 
-    <View
-        android:id="@+id/divider"
+            <TextView
+                android:layout_height="wrap_content"
+                android:id="@+id/filterVisited"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_marginHorizontal="6dp"
+                android:padding="7dp"
+                android:text="Visited"
+                android:gravity="center"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:textColor="@color/black60"
+                android:background="@drawable/filter_bg"/>
+
+            <TextView
+                android:layout_height="wrap_content"
+                android:id="@+id/filterPending"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:padding="7dp"
+                android:text="Pending"
+                android:gravity="center"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:textColor="@color/black60"
+                android:background="@drawable/filter_bg"/>
+        </LinearLayout>
+
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvShopList"
         android:layout_width="0dp"
-        android:layout_height="2dp"
-        android:background="@color/brown"
-        android:elevation="2dp"
-        app:layout_constraintTop_toBottomOf="@id/searchLayout"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:padding="10dp"
+        app:layout_constraintTop_toBottomOf="@id/filterLayoutTime"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_margin="20dp"/>
+        app:layout_constraintEnd_toEndOf="parent"/>
 
-
-    <!-- MAIN CONTENT -->
-    <LinearLayout
+       <LinearLayout
+        android:id="@+id/layoutEmpty"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:orientation="vertical"
-        app:layout_constraintTop_toBottomOf="@id/divider"
+        android:gravity="center"
+        android:visibility="gone"
+        android:padding="40dp"
+        app:layout_constraintTop_toBottomOf="@id/filterLayoutTime"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="10dp"
-        android:layout_margin="10dp">
+        app:layout_constraintEnd_toEndOf="parent">
 
+        <ImageView
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:src="@drawable/nodata"
+            app:tint="@color/black44"/>
 
-
-            <LinearLayout
-                android:id="@+id/filterLayout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:weightSum="4"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:id="@+id/filterAll"
-                    android:text="All"
-                    android:paddingTop="10dp"
-                    android:paddingBottom="10dp"
-                    android:layout_marginEnd="4dp"
-                    android:textStyle="bold"
-                    android:textColor="@color/black60"
-                    android:background="@drawable/filter_bg"
-                    android:gravity="center"/>
-
-                <TextView
-                    android:id="@+id/filterVisited"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:text="Visited"
-                    android:paddingTop="10dp"
-                    android:paddingBottom="10dp"
-                    android:layout_marginEnd="4dp"
-                    android:textStyle="bold"
-                    android:textColor="@color/black60"
-                    android:gravity="center"
-                    android:background="@drawable/filter_bg"/>
-
-                <TextView
-                    android:id="@+id/filterPending"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:text="Pending"
-                    android:paddingTop="10dp"
-                    android:paddingBottom="10dp"
-                    android:layout_marginEnd="4dp"
-                    android:textStyle="bold"
-                    android:textColor="@color/black60"
-                    android:gravity="center"
-                    android:background="@drawable/filter_bg"/>
-
-                <TextView
-                    android:id="@+id/filterOverdue"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:text="Overdue"
-                    android:paddingTop="10dp"
-                    android:paddingBottom="10dp"
-                    android:gravity="center"
-                    android:layout_marginEnd="4dp"
-                    android:textStyle="bold"
-                    android:textColor="@color/black60"
-                    android:background="@drawable/filter_bg"/>
-            </LinearLayout>
-<!--        </HorizontalScrollView>-->
-
-
-
-        <!-- RECYCLER VIEW -->
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvShops"
-            android:layout_width="match_parent"
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:padding="8dp"/>
+            android:text="No Records Found"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:layout_marginTop="16dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Try adding new items or refresh the list"
+            android:textSize="14sp"
+            android:textColor="@color/black60"
+            android:layout_marginTop="6dp"/>
     </LinearLayout>
 
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+

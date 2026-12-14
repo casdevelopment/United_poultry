@@ -8,726 +8,2017 @@
     android:fillViewport="true">
 
 
-<androidx.constraintlayout.widget.ConstraintLayout
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:background="@drawable/riderdashboardonlinebackground">
-
-    <!-- Top Image -->
-
-    <LinearLayout
-        android:id="@+id/topLayout"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/rootLayout"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="10dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.035"
-        >
-
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_weight="1"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
-
-        <TextView
-            android:id="@+id/tvTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="50dp"
-            android:fontFamily="@font/quicksand"
-            android:text="Hello, Ahmed!"
-            android:textColor="@color/white"
-            android:textSize="20sp"
-            />
-
-        <TextView
-            android:id="@+id/tvDescription"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Tuesday, 3 Dec 2025"
-            android:textSize="12sp"
-            android:textColor="@color/white"
-            android:textStyle="bold"
-            android:fontFamily="@font/poppins"
-            android:layout_marginTop="5dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="50dp" />
+        android:layout_height="match_parent">
 
 
-    </LinearLayout>
+        <FrameLayout
+            android:id="@+id/topPortion"
+            android:layout_width="0dp"
+            android:layout_height="300dp"
+            android:background="@color/transparent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
 
-        <ImageButton
-            android:id="@+id/notifications"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:src="@drawable/bell"
-            android:contentDescription="icon"
-            android:layout_marginRight="20dp"
-            android:layout_gravity="center_vertical"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:scaleType="centerInside"
-            app:tint="@null"
-            android:clickable="true"
-            android:focusable="true"/>
-
-
-
-
-
-    </LinearLayout>
-
-
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginEnd="10dp"
-        android:layout_marginTop="30dp"
-        android:orientation="vertical"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/topLayout">
-
-        <androidx.cardview.widget.CardView
-            android:id="@+id/card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="2dp"
-            app:cardUseCompatPadding="true">
+            <ImageView
+                android:id="@+id/bgImage"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/bgfull" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:padding="10dp">
+                android:padding="10dp"
+                android:layout_marginTop="25dp"
+                >
 
-                <!-- Status Icon -->
-                <ImageView
-                    android:id="@+id/signalStatus"
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:layout_marginEnd="10dp"
-                    android:background="@drawable/circle_white"
-                    android:contentDescription="Status"
-                    android:src="@drawable/offlinevector" />
-
-                <!-- Text Container -->
                 <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:layout_height="wrap_content"
                     android:orientation="vertical">
 
                     <TextView
-                        android:id="@+id/tvStatusTitle"
+                        android:id="@+id/tvTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="20dp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginEnd="50dp"
                         android:fontFamily="@font/quicksand"
-                        android:text="You’re Offline"
-                        android:textColor="@color/black"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
+                        android:text="Hello, Ahmed!"
+                        android:textColor="@color/white"
+                        android:textSize="20sp"
+                        />
 
                     <TextView
-                        android:id="@+id/tvStatusSubtitle"
+                        android:id="@+id/tvDescription"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:text="-"
+                        android:textSize="12sp"
+                        android:textColor="@color/white"
+                        android:textStyle="bold"
                         android:fontFamily="@font/poppins"
-                        android:text="Toggle to start receiving work"
-                        android:textColor="@color/black"
-                        android:textSize="12sp" />
+                        android:layout_marginTop="5dp"
+                        android:layout_marginStart="20dp"
+                        android:layout_marginEnd="50dp" />
+
+
                 </LinearLayout>
 
-                <com.google.android.material.switchmaterial.SwitchMaterial
-                    android:id="@+id/toggleStatus"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:checked="false"
-                    app:showText="false"
-                    app:thumbTint="@color/white"
-                    app:trackTint="@color/switch_track_selector" />
+                <ImageButton
+                    android:id="@+id/notifications"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:src="@drawable/bell"
+                    android:contentDescription="icon"
+                    android:layout_marginEnd="20dp"
+                    android:layout_gravity="center_vertical"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:scaleType="centerInside"
+                    app:tint="@null"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:visibility="gone"/>
+
+
+
+
+
             </LinearLayout>
 
-
-        </androidx.cardview.widget.CardView>
-
-
-
-        <androidx.cardview.widget.CardView
-            android:id="@+id/todayTargetCard"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="2dp"
-            app:cardUseCompatPadding="true"
-            android:backgroundTint="@color/primary"
-            android:visibility="gone">
-
-            <LinearLayout
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
+                android:layout_marginTop="40dp"
+                android:layout_gravity="bottom"
+                app:cardUseCompatPadding="true"
+                android:backgroundTint="@color/primary">
 
-                <!-- Top Row : Title + Completion -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="10dp">
+
+                    <!-- Status Icon -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="0dp"
+                        android:layout_gravity="center"
+                        android:backgroundTint="#4a959d">
+
+                        <ImageView
+                            android:id="@+id/ivIcon"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:src="@drawable/egg"
+                            app:tint="@color/white"
+                            android:layout_gravity="center"/>
+                    </androidx.cardview.widget.CardView>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:layout_marginLeft="10dp">
+
+                        <TextView
+                            android:id="@+id/tvStatusTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/quicksand"
+                            android:text="Egg pickup"
+                            android:textColor="@color/white"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvStatusSubtitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins"
+                            android:text="Daily Stock Collection"
+                            android:textColor="@color/white74"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/addEggsLayout"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginRight="5dp"
+                        android:layout_gravity="center">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center"
+                            android:contentDescription="Status"
+                            android:src="@drawable/add_primary" />
+
+                    </LinearLayout>
+                </LinearLayout>
+
+
+            </androidx.cardview.widget.CardView>
+
+
+
+
+
+
+
+
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:layout_marginEnd="5dp"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/topPortion">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                android:layout_gravity="bottom"
+                app:cardUseCompatPadding="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Total Picked "
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:layout_marginStart="12dp"
+                        android:textColor="@color/black"
+                        android:fontFamily="@font/poppins" />
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+
+                <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvTotalPicked"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="120dp" />
+
+                    <LinearLayout
+                        android:id="@+id/emptyTotalPicked"
+                        android:layout_width="match_parent"
+                        android:layout_height="120dp"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                       android:visibility="gone"
+                        android:padding="16dp">
+
+                        <ImageView
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:src="@drawable/emptybox"
+                            android:alpha="0.7"
+                            android:contentDescription="No Data" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="No picked items available"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/gray"
+                            android:fontFamily="@font/poppins" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Items will appear here when available"
+                            android:textSize="12sp"
+                            android:textColor="@color/gray"
+                            android:fontFamily="@font/poppins" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Remaining"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:layout_marginStart="12dp"
+                        android:textColor="@color/black"
+                        android:fontFamily="@font/poppins" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvRemaining"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="120dp" />
+
+
+                        <LinearLayout
+                            android:id="@+id/emptyRemaining"
+                            android:layout_width="match_parent"
+                            android:layout_height="120dp"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:visibility="gone"
+                            android:padding="16dp">
+
+                            <ImageView
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:src="@drawable/emptybox"
+                                android:alpha="0.7"
+                                android:contentDescription="No Data" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="No items Remaining"
+                                android:textSize="14sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/gray"
+                                android:fontFamily="@font/poppins" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="Items will appear here when available"
+                                android:textSize="12sp"
+                                android:textColor="@color/gray"
+                                android:fontFamily="@font/poppins" />
+
+                        </LinearLayout>
+
+                </LinearLayout>
+
+
+                    <View
+                        android:background="@color/primary"
+                        android:layout_width="match_parent"
+                        android:layout_height="0.5dp"
+                        android:layout_marginBottom="10dp"
+                        android:layout_marginTop="20dp"/>
+
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Sabut"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:layout_marginStart="12dp"
+                        android:textColor="@color/primary"
+                        android:fontFamily="@font/poppins" />
+
+                    <LinearLayout
+                        android:layout_marginTop="10dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:visibility="gone"
+                            android:weightSum="2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_weight="1"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins"
+                                android:text="Peti"
+                                android:textColor="@color/black"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                android:layout_gravity="center_vertical"/>
+
+                            <EditText
+                                android:id="@+id/etSabutPetiQuantity"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="40dp"
+                                android:background="@drawable/edit_text_bg_no_border"
+                                android:textColor="@color/black60"
+                                android:textSize="14sp"
+                                android:inputType="number"
+                                android:gravity="center"
+                                android:backgroundTint="@color/primary20"
+                                android:hint="Enter Quantity" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_marginTop="4dp"
+                            android:weightSum="2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_weight="1"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins"
+                                android:text="Tray"
+                                android:textColor="@color/black"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                android:layout_gravity="center_vertical"/>
+
+                            <EditText
+                                android:id="@+id/etSabutTrayQuantity"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="40dp"
+                                android:background="@drawable/edit_text_bg_no_border"
+                                android:textColor="@color/black60"
+                                android:textSize="14sp"
+                                android:inputType="number"
+                                android:gravity="center"
+                                android:backgroundTint="@color/primary20"
+                                android:hint="Enter Quantity" />
+
+                        </LinearLayout>
+
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:visibility="gone"
+                            android:id="@+id/btSaveSabut"
+                            android:textColor="@color/white"
+                            android:text="Return Sabut"
+                            android:background="@color/primary"
+                            android:layout_marginTop="20dp"
+                            android:layout_marginBottom="20dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="45dp"/>
+
+
+
+                    </LinearLayout>
+
+
+                    <View
+                        android:background="@color/primary"
+                        android:layout_width="match_parent"
+                        android:layout_height="0.5dp"
+                        android:layout_marginBottom="10dp"
+                        android:layout_marginTop="20dp"/>
+
+                    <LinearLayout
+                        android:visibility="gone"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rvSabut"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="120dp" />
+
+
+                        <LinearLayout
+                            android:id="@+id/emptySabut"
+                            android:layout_width="match_parent"
+                            android:layout_height="120dp"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:visibility="gone"
+                            android:padding="16dp">
+
+                            <ImageView
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:src="@drawable/emptybox"
+                                android:alpha="0.7"
+                                android:contentDescription="No Data" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="No items Sabut"
+                                android:textSize="14sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/gray"
+                                android:fontFamily="@font/poppins" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="Items will appear here when available"
+                                android:textSize="12sp"
+                                android:textColor="@color/gray"
+                                android:fontFamily="@font/poppins" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Mela"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:layout_marginStart="12dp"
+                        android:textColor="@color/primary"
+                        android:fontFamily="@font/poppins" />
+
+
+                    <LinearLayout
+                        android:layout_marginTop="10dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:visibility="gone"
+                            android:weightSum="2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_weight="1"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins"
+                                android:text="Peti"
+                                android:textColor="@color/black"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                android:layout_gravity="center_vertical"/>
+
+                            <EditText
+                                android:id="@+id/etMelaPetiQuantity"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="40dp"
+                                android:background="@drawable/edit_text_bg_no_border"
+                                android:textColor="@color/black60"
+                                android:textSize="14sp"
+                                android:inputType="number"
+                                android:gravity="center"
+                                android:backgroundTint="@color/primary20"
+                                android:hint="Enter Quantity" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_marginTop="4dp"
+                            android:weightSum="2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_weight="1"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins"
+                                android:text="Tray"
+                                android:textColor="@color/black"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                android:layout_gravity="center_vertical"/>
+
+                            <EditText
+                                android:id="@+id/etMelaTrayQuantity"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="40dp"
+                                android:background="@drawable/edit_text_bg_no_border"
+                                android:textColor="@color/black60"
+                                android:textSize="14sp"
+                                android:inputType="number"
+                                android:gravity="center"
+                                android:backgroundTint="@color/primary20"
+                                android:hint="Enter Quantity" />
+
+                        </LinearLayout>
+
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:visibility="gone"
+                            android:id="@+id/btSaveMela"
+                            android:textColor="@color/white"
+                            android:text="Return Mela"
+                            android:background="@color/primary"
+                            android:layout_marginTop="20dp"
+                            android:layout_marginBottom="20dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="45dp"/>
+
+
+
+                    </LinearLayout>
+
+
+                <LinearLayout
+                    android:visibility="gone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvMela"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="120dp" />
+
+
+
+                    <LinearLayout
+                        android:id="@+id/emptyMela"
+                        android:layout_width="match_parent"
+                        android:layout_height="120dp"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:visibility="gone"
+                        android:padding="16dp">
+
+                        <ImageView
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:src="@drawable/emptybox"
+                            android:alpha="0.7"
+                            android:contentDescription="No Data" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="No Expired items"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/gray"
+                            android:fontFamily="@font/poppins" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Items will appear here when available"
+                            android:textSize="12sp"
+                            android:textColor="@color/gray"
+                            android:fontFamily="@font/poppins" />
+
+                    </LinearLayout>
+
+
+
+
+                </LinearLayout>
+
+                    <View
+                        android:background="@color/primary"
+                        android:layout_width="match_parent"
+                        android:layout_height="0.5dp"
+                        android:layout_marginBottom="10dp"
+                        android:layout_marginTop="20dp"/>
+
+
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Toota"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:layout_marginStart="12dp"
+                        android:textColor="@color/primary"
+                        android:fontFamily="@font/poppins" />
+
+
+                    <LinearLayout
+                        android:layout_marginTop="10dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:visibility="gone"
+                            android:weightSum="2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_weight="1"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins"
+                                android:text="Peti"
+                                android:textColor="@color/black"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                android:layout_gravity="center_vertical"/>
+
+                            <EditText
+                                android:id="@+id/etTootaPetiQuantity"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="40dp"
+                                android:background="@drawable/edit_text_bg_no_border"
+                                android:textColor="@color/black60"
+                                android:textSize="14sp"
+                                android:inputType="number"
+                                android:gravity="center"
+                                android:backgroundTint="@color/primary20"
+                                android:hint="Enter Quantity" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_marginTop="4dp"
+                            android:weightSum="2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_weight="1"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins"
+                                android:text="Tray"
+                                android:textColor="@color/black"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                android:layout_gravity="center_vertical"/>
+
+                            <EditText
+                                android:id="@+id/etTootaTrayQuantity"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="40dp"
+                                android:background="@drawable/edit_text_bg_no_border"
+                                android:textColor="@color/black60"
+                                android:textSize="14sp"
+                                android:inputType="number"
+                                android:gravity="center"
+                                android:backgroundTint="@color/primary20"
+                                android:hint="Enter Quantity" />
+
+                        </LinearLayout>
+
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:visibility="gone"
+                            android:id="@+id/btSaveToota"
+                            android:textColor="@color/white"
+                            android:text="Return Toota"
+                            android:background="@color/primary"
+                            android:layout_marginTop="20dp"
+                            android:layout_marginBottom="20dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="45dp"/>
+
+
+
+                    </LinearLayout>
+
+
+
+                    <View
+                        android:background="@color/primary"
+                        android:layout_width="match_parent"
+                        android:layout_height="0.5dp"
+                        android:layout_marginBottom="10dp"
+                        android:layout_marginTop="20dp"/>
+
+
+
+                <LinearLayout
+                    android:visibility="gone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvToota"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="120dp"
+                        />
+
+
+
+                    <LinearLayout
+                        android:id="@+id/emptyToota"
+                        android:layout_width="match_parent"
+                        android:layout_height="120dp"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:visibility="gone"
+                        android:padding="16dp">
+
+                        <ImageView
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:src="@drawable/emptybox"
+                            android:alpha="0.7"
+                            android:contentDescription="No Data" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="No Returned items"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/gray"
+                            android:fontFamily="@font/poppins" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Items will appear here when available"
+                            android:textSize="12sp"
+                            android:textColor="@color/gray"
+                            android:fontFamily="@font/poppins" />
+
+                    </LinearLayout>
+
+
+                </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Liquid"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:layout_marginStart="12dp"
+                        android:textColor="@color/primary"
+                        android:fontFamily="@font/poppins" />
+
+
+                    <LinearLayout
+                        android:layout_marginStart="20dp"
+                        android:layout_marginTop="4dp"
+                        android:weightSum="2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_weight="1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins"
+                            android:text="Enter Value"
+                            android:textColor="@color/black"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            android:layout_gravity="center_vertical"/>
+
+                        <EditText
+                            android:id="@+id/etLiquidQuantity"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="40dp"
+                            android:background="@drawable/edit_text_bg_no_border"
+                            android:textColor="@color/black60"
+                            android:textSize="14sp"
+                            android:inputType="number"
+                            android:gravity="center"
+                            android:backgroundTint="@color/primary20"
+                            android:hint="Enter Quantity in KG" />
+
+                    </LinearLayout>
+
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btSaveReturn"
+                        android:textColor="@color/white"
+                        android:text="Return"
+                        android:background="@color/primary"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginBottom="20dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="45dp"/>
+
+
+                    <androidx.cardview.widget.CardView
+                        android:visibility="gone"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginEnd="4dp"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="8dp"
+                        android:backgroundTint="@color/blue_lite"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="0dp">
+
+
+                        <LinearLayout
+                            android:layout_width="120dp"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="16dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:layout_marginEnd="10dp">
+
+                            <TextView
+                                android:id="@+id/tvLiquidQuantity"
+                                android:layout_height="wrap_content"
+                                android:layout_width="match_parent"
+                                android:text="-"
+                                android:layout_marginTop="8dp"
+                                android:textStyle="bold"
+                                android:fontFamily="@font/poppins"
+                                android:textSize="16sp"
+                                android:gravity="center"
+                                android:textColor="@color/black" />
+
+                            <TextView
+                                android:layout_height="wrap_content"
+                                android:layout_width="match_parent"
+                                android:text="Kgs"
+                                android:textStyle="bold"
+                                android:fontFamily="@font/poppins"
+                                android:textSize="12sp"
+                                android:gravity="center"
+                                android:textColor="@color/black" />
+
+                        </LinearLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+
+
+
+
+
+                    <!--                    <LinearLayout-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        android:orientation="vertical"-->
+<!--                        android:padding="5dp">-->
+
+
+<!--                        <LinearLayout-->
+<!--                            android:layout_width="match_parent"-->
+<!--                            android:layout_height="wrap_content"-->
+<!--                            android:orientation="horizontal"-->
+<!--                            android:layout_marginBottom="20dp">-->
+
+<!--                            <LinearLayout-->
+<!--                                android:layout_width="0dp"-->
+<!--                                android:layout_height="wrap_content"-->
+<!--                                android:orientation="vertical"-->
+<!--                                android:padding="16dp"-->
+<!--                                android:layout_weight="1"-->
+<!--                                android:gravity="center"-->
+<!--                                android:backgroundTint="@color/primary20"-->
+<!--                                android:background="@drawable/rounded_bg"-->
+<!--                                android:layout_marginEnd="10dp">-->
+
+<!--                                <TextView-->
+<!--                                    android:id="@+id/tvRemainingPeti"-->
+<!--                                    android:layout_height="wrap_content"-->
+<!--                                    android:layout_width="wrap_content"-->
+<!--                                    android:text="-"-->
+<!--                                    android:layout_marginTop="8dp"-->
+<!--                                    android:textStyle="bold"-->
+<!--                                    android:fontFamily="@font/poppins"-->
+<!--                                    android:textSize="16sp"-->
+<!--                                    android:textColor="@color/black" />-->
+
+<!--                                <TextView-->
+<!--                                    android:layout_height="wrap_content"-->
+<!--                                    android:layout_width="wrap_content"-->
+<!--                                    android:text="Total Peti"-->
+<!--                                    android:textStyle="bold"-->
+<!--                                    android:fontFamily="@font/poppins"-->
+<!--                                    android:textSize="12sp"-->
+<!--                                    android:gravity="end"-->
+<!--                                    android:textColor="@color/black" />-->
+
+<!--                            </LinearLayout>-->
+
+<!--                            <LinearLayout-->
+<!--                                android:layout_width="0dp"-->
+<!--                                android:layout_height="wrap_content"-->
+<!--                                android:orientation="vertical"-->
+<!--                                android:padding="16dp"-->
+<!--                                android:layout_weight="1"-->
+<!--                                android:gravity="center"-->
+<!--                                android:backgroundTint="@color/primary20"-->
+<!--                                android:background="@drawable/rounded_bg">-->
+
+<!--                                <TextView-->
+<!--                                    android:id="@+id/tvRemainingTray"-->
+<!--                                    android:layout_height="wrap_content"-->
+<!--                                    android:layout_width="wrap_content"-->
+<!--                                    android:layout_marginTop="8dp"-->
+<!--                                    android:text="-"-->
+<!--                                    android:textStyle="bold"-->
+<!--                                    android:fontFamily="@font/poppins"-->
+<!--                                    android:textSize="16sp"-->
+<!--                                    android:textColor="@color/black" />-->
+
+<!--                                <TextView-->
+<!--                                    android:layout_height="wrap_content"-->
+<!--                                    android:layout_width="wrap_content"-->
+<!--                                    android:text="Total Trays"-->
+<!--                                    android:textStyle="bold"-->
+<!--                                    android:fontFamily="@font/poppins"-->
+<!--                                    android:textSize="12sp"-->
+<!--                                    android:gravity="end"-->
+<!--                                    android:textColor="@color/black" />-->
+
+<!--                            </LinearLayout>-->
+
+
+
+<!--                        </LinearLayout>-->
+
+<!--                        <LinearLayout-->
+<!--                            android:layout_width="match_parent"-->
+<!--                            android:layout_height="wrap_content"-->
+<!--                            android:orientation="horizontal"-->
+<!--                            android:weightSum="3">-->
+
+<!--                            <LinearLayout-->
+<!--                                android:layout_width="0dp"-->
+<!--                                android:layout_height="wrap_content"-->
+<!--                                android:orientation="vertical"-->
+<!--                                android:padding="7dp"-->
+<!--                                android:layout_weight="1"-->
+<!--                                android:gravity="center"-->
+<!--                                android:background="@drawable/rounded_bg_pink"-->
+<!--                                android:layout_marginEnd="10dp">-->
+
+<!--                                <TextView-->
+<!--                                    android:layout_height="wrap_content"-->
+<!--                                    android:layout_width="wrap_content"-->
+<!--                                    android:layout_marginTop="8dp"-->
+<!--                                    android:textStyle="bold"-->
+<!--                                    android:text="Expire"-->
+<!--                                    android:fontFamily="@font/poppins"-->
+<!--                                    android:textSize="16sp"-->
+<!--                                    android:textColor="@color/black"/>-->
+
+<!--                                <TextView-->
+<!--                                    android:id="@+id/tvExpirePeti"-->
+<!--                                    android:layout_height="wrap_content"-->
+<!--                                    android:layout_width="match_parent"-->
+<!--                                    android:text="-"-->
+<!--                                    android:textStyle="bold"-->
+<!--                                    android:background="@drawable/edit_text_bg_pink"-->
+<!--                                    android:fontFamily="@font/poppins"-->
+<!--                                    android:textSize="10sp"-->
+<!--                                    android:gravity="center"-->
+<!--                                    android:layout_marginTop="8dp"-->
+<!--                                    android:textColor="@color/black" />-->
+
+<!--                                <TextView-->
+<!--                                    android:id="@+id/tvExpireTray"-->
+<!--                                    android:layout_height="wrap_content"-->
+<!--                                    android:layout_width="match_parent"-->
+<!--                                    android:textStyle="bold"-->
+<!--                                    android:text="-"-->
+<!--                                    android:background="@drawable/edit_text_bg_pink"-->
+<!--                                    android:fontFamily="@font/poppins"-->
+<!--                                    android:textSize="10sp"-->
+<!--                                    android:gravity="center"-->
+<!--                                    android:layout_marginTop="5dp"-->
+<!--                                    android:textColor="@color/black" />-->
+
+
+<!--                                <TextView-->
+<!--                                    android:id="@+id/tvExpireSingle"-->
+<!--                                    android:layout_height="wrap_content"-->
+<!--                                    android:layout_width="match_parent"-->
+<!--                                    android:textStyle="bold"-->
+<!--                                    android:text="-"-->
+<!--                                    android:background="@drawable/edit_text_bg_pink"-->
+<!--                                    android:fontFamily="@font/poppins"-->
+<!--                                    android:textSize="10sp"-->
+<!--                                    android:gravity="center"-->
+<!--                                    android:layout_marginTop="5dp"-->
+<!--                                    android:textColor="@color/black" />-->
+
+<!--                            </LinearLayout>-->
+
+<!--                            <LinearLayout-->
+<!--                                android:layout_width="0dp"-->
+<!--                                android:layout_height="wrap_content"-->
+<!--                                android:orientation="vertical"-->
+<!--                                android:padding="7dp"-->
+<!--                                android:layout_weight="1"-->
+<!--                                android:gravity="center"-->
+<!--                                android:background="@drawable/rounded_bg_orange"-->
+<!--                                android:layout_marginEnd="10dp">-->
+
+<!--                                <TextView-->
+<!--                                    android:layout_height="wrap_content"-->
+<!--                                    android:layout_width="wrap_content"-->
+<!--                                    android:layout_marginTop="8dp"-->
+<!--                                    android:textStyle="bold"-->
+<!--                                    android:text="Return"-->
+<!--                                    android:fontFamily="@font/poppins"-->
+<!--                                    android:textSize="16sp"-->
+<!--                                    android:textColor="@color/black" />-->
+
+<!--                                <TextView-->
+<!--                                    android:id="@+id/tvReturnPeti"-->
+<!--                                    android:layout_height="wrap_content"-->
+<!--                                    android:layout_width="match_parent"-->
+<!--                                    android:textStyle="bold"-->
+<!--                                    android:text="-"-->
+<!--                                    android:background="@drawable/edit_text_bg_orange"-->
+<!--                                    android:fontFamily="@font/poppins"-->
+<!--                                    android:textSize="10sp"-->
+<!--                                    android:gravity="center"-->
+<!--                                    android:layout_marginTop="8dp"-->
+<!--                                    android:textColor="@color/black" />-->
+
+<!--                                <TextView-->
+<!--                                    android:id="@+id/tvReturnTray"-->
+<!--                                    android:layout_height="wrap_content"-->
+<!--                                    android:layout_width="match_parent"-->
+<!--                                    android:textStyle="bold"-->
+<!--                                    android:text="-"-->
+<!--                                    android:background="@drawable/edit_text_bg_orange"-->
+<!--                                    android:fontFamily="@font/poppins"-->
+<!--                                    android:textSize="10sp"-->
+<!--                                    android:gravity="center"-->
+<!--                                    android:layout_marginTop="5dp"-->
+<!--                                    android:textColor="@color/black" />-->
+
+<!--                                <TextView-->
+<!--                                    android:id="@+id/tvReturnSingle"-->
+<!--                                    android:layout_height="wrap_content"-->
+<!--                                    android:layout_width="match_parent"-->
+<!--                                    android:textStyle="bold"-->
+<!--                                    android:text="-"-->
+<!--                                    android:background="@drawable/edit_text_bg_orange"-->
+<!--                                    android:fontFamily="@font/poppins"-->
+<!--                                    android:textSize="10sp"-->
+<!--                                    android:gravity="center"-->
+<!--                                    android:layout_marginTop="5dp"-->
+<!--                                    android:textColor="@color/black" />-->
+
+
+<!--                            </LinearLayout>-->
+
+<!--                            <LinearLayout-->
+<!--                                android:layout_width="0dp"-->
+<!--                                android:layout_height="wrap_content"-->
+<!--                                android:orientation="vertical"-->
+<!--                                android:padding="7dp"-->
+<!--                                android:layout_weight="1"-->
+<!--                                android:gravity="center"-->
+<!--                                android:background="@drawable/rounded_bg_blue">-->
+
+<!--                                <TextView-->
+<!--                                    android:layout_height="wrap_content"-->
+<!--                                    android:layout_width="wrap_content"-->
+<!--                                    android:layout_marginTop="8dp"-->
+<!--                                    android:textStyle="bold"-->
+<!--                                    android:text="Liquid"-->
+<!--                                    android:fontFamily="@font/poppins"-->
+<!--                                    android:textSize="16sp"-->
+<!--                                    android:textColor="@color/black" />-->
+
+<!--                                <TextView-->
+<!--                                    android:id="@+id/tvLiquid"-->
+<!--                                    android:layout_height="wrap_content"-->
+<!--                                    android:layout_width="match_parent"-->
+<!--                                    android:text="-"-->
+<!--                                    android:textStyle="bold"-->
+<!--                                    android:background="@drawable/edit_text_bg_blue"-->
+<!--                                    android:fontFamily="@font/poppins"-->
+<!--                                    android:textSize="10sp"-->
+<!--                                    android:gravity="center"-->
+<!--                                    android:layout_marginTop="8dp"-->
+<!--                                    android:textColor="@color/black"-->
+<!--                                    />-->
+
+<!--                                <TextView-->
+<!--                                    android:id="@+id/tvLiquidnjs"-->
+<!--                                    android:layout_height="wrap_content"-->
+<!--                                    android:layout_width="match_parent"-->
+<!--                                    android:textStyle="bold"-->
+<!--                                    android:text="-"-->
+<!--                                    android:background="@drawable/edit_text_bg_blue"-->
+<!--                                    android:fontFamily="@font/poppins"-->
+<!--                                    android:textSize="10sp"-->
+<!--                                    android:gravity="center"-->
+<!--                                    android:layout_marginTop="5dp"-->
+<!--                                    android:textColor="@color/black"-->
+<!--                                    android:visibility="invisible"-->
+<!--                                    />-->
+
+<!--                                <TextView-->
+<!--                                    android:id="@+id/tvLiquidSingle"-->
+<!--                                    android:layout_height="wrap_content"-->
+<!--                                    android:layout_width="match_parent"-->
+<!--                                    android:textStyle="bold"-->
+<!--                                    android:background="@drawable/edit_text_bg_blue"-->
+<!--                                    android:fontFamily="@font/poppins"-->
+<!--                                    android:textSize="10sp"-->
+<!--                                    android:gravity="center"-->
+<!--                                    android:layout_marginTop="5dp"-->
+<!--                                    android:textColor="@color/black"-->
+<!--                                    android:visibility="invisible"/>-->
+
+
+<!--                            </LinearLayout>-->
+
+
+<!--                        </LinearLayout>-->
+
+
+<!--                    </LinearLayout>-->
+
+
+
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="12dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
 
                     <TextView
                         android:layout_width="0dp"
+                        android:layout_weight="1"
                         android:layout_height="wrap_content"
-                        android:text="Today’s Target"
-                        android:textStyle="bold"
+                        android:text="Picked Products"
                         android:textSize="20sp"
-                        android:fontFamily="@font/quicksand"
-                        android:textColor="@color/white"
-                        android:layout_weight="1"/>
+                        android:textStyle="bold"
+                        android:textColor="@color/primary"
+                        android:layout_marginBottom="12dp"/>
 
                     <TextView
-                        android:id="@+id/tvSaleDate"
+                        android:id="@+id/tvTotalEggs"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="72% Complete"
-                        android:fontFamily="@font/poppins"
-                        android:textSize="12sp"
-                        android:textColor="@color/white74"
-                        android:layout_marginStart="12dp" />
+                        android:text="-"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/black60"
+                        android:fontFamily="@font/poppins" />
+
                 </LinearLayout>
 
-                <!-- Progress Bar -->
-                <ProgressBar
-                    android:id="@+id/progressTodayTarget"
-                    style="@android:style/Widget.ProgressBar.Horizontal"
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerProducts"
                     android:layout_width="match_parent"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginBottom="8dp"
-                    android:progress="72"
-                    android:max="100"
-                    android:progressTint="@color/sub_primary"
-                    android:backgroundTint="@color/primary20"
-                    android:indeterminate="false"
-                    android:clipToOutline="true"/>
+                    android:layout_height="wrap_content"
+                    android:clipToPadding="false"
+                    android:paddingStart="4dp"
+                    android:overScrollMode="never" />
 
-                <!-- Bottom Row : Books + Amount -->
+                <LinearLayout
+                    android:id="@+id/layoutEmpty"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="10dp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:src="@drawable/emptybox"
+                        android:contentDescription="No products picked"
+                        android:layout_gravity="center"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="No products picked yet!"
+                        android:textSize="16sp"
+                        android:textColor="@color/gray"
+                        android:layout_marginTop="13dp"
+                        android:gravity="center"/>
+                </LinearLayout>
+            </LinearLayout>
+
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/openReturnDialog"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                android:layout_gravity="bottom"
+                app:cardUseCompatPadding="true"
+                android:visibility="gone">
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:weightSum="3">
+                    android:gravity="center_vertical"
+                    android:padding="12dp">
 
-                    <!-- Total Books -->
+                    <!-- Icon -->
+                    <ImageView
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:background="@drawable/circle_white"
+                        android:src="@drawable/resource_return" />
+
                     <LinearLayout
                         android:layout_width="0dp"
-                        android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginStart="12dp"
+                        android:layout_marginEnd="12dp">
 
-                        <TextView
-                            android:id="@+id/shopVisited"
-                            android:layout_width="wrap_content"
+                        <!-- FIRST ROW -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="28"
-                            android:textStyle="bold"
-                            android:fontFamily="@font/poppins"
-                            android:textSize="16sp"
-                            android:textColor="@color/white"
-                            android:layout_gravity="center"/>
+                            android:orientation="horizontal">
 
-                        <TextView
-                            android:layout_width="wrap_content"
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"
+                                android:text="Return Eggs"
+                                android:textSize="14sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/black"
+                                android:fontFamily="@font/poppins" />
+
+
+                        </LinearLayout>
+
+                        <!-- SECOND ROW -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Shops Visited"
-                            android:textStyle="bold"
-                            android:fontFamily="@font/poppins"
-                            android:textSize="12sp"
-                            android:textColor="@color/white"
-                            android:layout_gravity="center"/>
+                            android:orientation="horizontal"
+                            android:layout_marginTop="4dp">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Damaged, extra or rejected stock"
+                                android:textSize="11sp"
+                                android:textColor="@color/gray"
+                                android:fontFamily="@font/poppins" />
+
+
+                        </LinearLayout>
+
                     </LinearLayout>
 
-                    <!-- Total Amount -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="OPEN"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/sub_primary"
+                        android:fontFamily="@font/poppins"
+                        android:layout_gravity="center_vertical"/>
+
+
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+
+
+
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/todayTargetCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:cardUseCompatPadding="true"
+                android:backgroundTint="@color/primary"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <!-- Top Row : Title + Completion -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="16dp"
+                            android:layout_weight="1"
+                            android:backgroundTint="@color/ice_blue15"
+                            android:background="@drawable/rounded_bg"
+                            android:layout_marginEnd="10dp">
+
+                            <TextView
+                                android:layout_height="wrap_content"
+                                android:layout_width="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="Total Picked"
+                                android:textStyle="bold"
+                                android:fontFamily="@font/poppins"
+                                android:textSize="16sp"
+                                android:textColor="@color/white" />
+
+                            <TextView
+                                android:id="@+id/totalPicked"
+                                android:layout_height="wrap_content"
+                                android:layout_width="wrap_content"
+                                android:text="26000"
+                                android:textStyle="bold"
+                                android:fontFamily="@font/poppins"
+                                android:textSize="14sp"
+                                android:textColor="@color/white74" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="16dp"
+                            android:layout_weight="1"
+                            android:backgroundTint="@color/ice_blue15"
+                            android:background="@drawable/rounded_bg">
+
+                            <TextView
+                                android:layout_height="wrap_content"
+                                android:layout_width="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="Remaining"
+                                android:textStyle="bold"
+                                android:fontFamily="@font/poppins"
+                                android:textSize="16sp"
+                                android:textColor="@color/white" />
+
+                            <TextView
+                                android:layout_height="wrap_content"
+                                android:layout_width="wrap_content"
+                                android:text="-"
+                                android:textStyle="bold"
+                                android:fontFamily="@font/poppins"
+                                android:textSize="14sp"
+                                android:textColor="@color/white74" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+
+                    <!-- Bottom Row : Books + Amount -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:weightSum="3">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="16dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:backgroundTint="@color/ice_blue15"
+                            android:background="@drawable/rounded_bg"
+                            android:layout_marginEnd="10dp">
+
+                            <TextView
+                                android:id="@+id/totalSold"
+                                android:layout_height="wrap_content"
+                                android:layout_width="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:textStyle="bold"
+                                android:fontFamily="@font/poppins"
+                                android:textSize="16sp"
+                                android:textColor="@color/white" />
+
+                            <TextView
+                                android:layout_height="wrap_content"
+                                android:layout_width="wrap_content"
+                                android:text="Eggs Sold"
+                                android:textStyle="bold"
+                                android:fontFamily="@font/poppins"
+                                android:textSize="12sp"
+                                android:gravity="end"
+                                android:textColor="@color/white74" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="16dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:backgroundTint="@color/ice_blue15"
+                            android:background="@drawable/rounded_bg"
+                            android:layout_marginEnd="10dp">
+
+                            <TextView
+                                android:id="@+id/totalReturned"
+                                android:layout_height="wrap_content"
+                                android:layout_width="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:textStyle="bold"
+                                android:fontFamily="@font/poppins"
+                                android:textSize="16sp"
+                                android:textColor="@color/white" />
+
+                            <TextView
+                                android:layout_height="wrap_content"
+                                android:layout_width="wrap_content"
+                                android:text="Returned"
+                                android:textStyle="bold"
+                                android:fontFamily="@font/poppins"
+                                android:textSize="12sp"
+                                android:gravity="end"
+                                android:textColor="@color/white74" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="16dp"
+                            android:gravity="center"
+                            android:layout_weight="1"
+                            android:backgroundTint="@color/ice_blue15"
+                            android:background="@drawable/rounded_bg">
+
+                            <TextView
+                                android:id="@+id/totalWaste"
+                                android:layout_height="wrap_content"
+                                android:layout_width="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:textStyle="bold"
+                                android:fontFamily="@font/poppins"
+                                android:textSize="16sp"
+                                android:textColor="@color/white" />
+
+                            <TextView
+                                android:layout_height="wrap_content"
+                                android:layout_width="wrap_content"
+                                android:text="Waste"
+                                android:textStyle="bold"
+                                android:fontFamily="@font/poppins"
+                                android:textSize="12sp"
+                                android:gravity="center"
+                                android:textColor="@color/white74" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/areaShortCut"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="10dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:padding="16dp"
+                            android:background="@drawable/rounded_bg"
+                            android:backgroundTint="@color/ice_blue15"
+                            android:gravity="center">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_marginEnd="10dp"
+                                android:contentDescription="Status"
+                                android:src="@drawable/areavectorsvg"
+                                app:tint="@color/white"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Return/Exchange"
+                                android:textStyle="bold"
+                                android:fontFamily="@font/poppins"
+                                android:textSize="16sp"
+                                android:textColor="@color/white"
+                                android:layout_marginTop="4dp"
+                                />
+                        </LinearLayout>
+
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+
+
+            <TextView
+                android:id="@+id/tvStatesTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="50dp"
+                android:textStyle="bold"
+                android:fontFamily="@font/poppins"
+                android:text="Todays Payment Stats"
+                android:textColor="@color/primary"
+                android:textSize="20sp"
+                android:visibility="gone"/>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp"
+                android:visibility="gone"
+                >
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="20dp"
+                    >
+
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp"
                         android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:backgroundTint="@color/green15"
+                        android:background="@drawable/rounded_bg"
+                        android:gravity="center"
+                        android:layout_marginEnd="20dp">
+
+                        <ImageView
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:src="@drawable/card1"
+                            android:contentDescription="icon" />
 
                         <TextView
-                            android:id="@+id/targetShop"
-                            android:layout_width="wrap_content"
+                            android:id="@+id/tvTotalAmount"
                             android:layout_height="wrap_content"
-                            android:text="40"
+                            android:layout_width="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="-"
                             android:textStyle="bold"
                             android:fontFamily="@font/poppins"
                             android:textSize="16sp"
-                            android:textColor="@color/white"
-                            android:layout_gravity="center"/>
+                            android:textColor="@color/black" />
 
                         <TextView
-                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Target Shops"
+                            android:layout_width="wrap_content"
+                            android:text="Total Amount"
                             android:textStyle="bold"
                             android:fontFamily="@font/poppins"
-                            android:textSize="12sp"
-                            android:textColor="@color/white"
-                            android:layout_gravity="center"/>
+                            android:textSize="13sp"
+                            android:textColor="@color/blackLight"
+                            android:gravity="center"/>
+
                     </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp"
                         android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:backgroundTint="@color/primary20"
+                        android:background="@drawable/rounded_bg"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:src="@drawable/totalsalesvector"
+                            android:contentDescription="icon" />
 
                         <TextView
-                            android:id="@+id/remainingShop"
-                            android:layout_width="wrap_content"
+                            android:id="@+id/tvTotalSales"
                             android:layout_height="wrap_content"
-                            android:text="10"
+                            android:layout_width="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="-"
                             android:textStyle="bold"
                             android:fontFamily="@font/poppins"
                             android:textSize="16sp"
-                            android:textColor="@color/white"
-                            android:layout_gravity="center"/>
+                            android:textColor="@color/black" />
 
                         <TextView
-                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Remaining"
+                            android:layout_width="wrap_content"
+                            android:text="Total Eggs Sold"
                             android:textStyle="bold"
                             android:fontFamily="@font/poppins"
-                            android:textSize="12sp"
-                            android:textColor="@color/white"
-                            android:layout_gravity="center"/>
+                            android:textSize="13sp"
+                            android:textColor="@color/blackLight"
+                            android:gravity="center"/>
+
+                    </LinearLayout>
+
+
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="@color/sub_primary18"
+                        android:background="@drawable/rounded_bg"
+                        android:gravity="center"
+                        android:layout_marginEnd="20dp">
+
+                        <ImageView
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:src="@drawable/card2"
+                            android:contentDescription="icon" />
+
+                        <TextView
+                            android:id="@+id/tvRecieved"
+                            android:layout_height="wrap_content"
+                            android:layout_width="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="-"
+                            android:textStyle="bold"
+                            android:fontFamily="@font/poppins"
+                            android:textSize="16sp"
+                            android:textColor="@color/black" />
+
+                        <TextView
+                            android:layout_height="wrap_content"
+                            android:layout_width="wrap_content"
+                            android:text="Payment received"
+                            android:textStyle="bold"
+                            android:fontFamily="@font/poppins"
+                            android:textSize="13sp"
+                            android:textColor="@color/blackLight"
+                            android:gravity="center"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="@color/pink15"
+                        android:background="@drawable/rounded_bg"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:src="@drawable/card3"
+                            android:contentDescription="icon" />
+
+                        <TextView
+                            android:id="@+id/tvShopvisited"
+                            android:layout_height="wrap_content"
+                            android:layout_width="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="-"
+                            android:textStyle="bold"
+                            android:fontFamily="@font/poppins"
+                            android:textSize="16sp"
+                            android:textColor="@color/black" />
+
+                        <TextView
+                            android:layout_height="wrap_content"
+                            android:layout_width="wrap_content"
+                            android:text="Due payment"
+                            android:textStyle="bold"
+                            android:fontFamily="@font/poppins"
+                            android:textSize="13sp"
+                            android:textColor="@color/blackLight"
+                            android:gravity="center"/>
+
                     </LinearLayout>
 
                 </LinearLayout>
 
             </LinearLayout>
 
-        </androidx.cardview.widget.CardView>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="50dp"
+                android:textStyle="bold"
+                android:fontFamily="@font/poppins"
+                android:text="Quick Actions"
+                android:textColor="@color/primary"
+                android:textSize="20sp" />
 
-        <androidx.cardview.widget.CardView
-            android:id="@+id/todayTargetCardOffline"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="0dp"
-            app:cardUseCompatPadding="false"
-            android:backgroundTint="@color/sub_primary18">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:orientation="horizontal"
+                android:padding="5dp"
+                android:layout_marginBottom="30dp">
 
-                <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
+                <LinearLayout
+                    android:id="@+id/newSaleLayout"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/primary20"
+                    android:background="@drawable/rounded_bg"
+                    android:gravity="center"
                     android:layout_marginEnd="10dp"
-                    android:background="@drawable/circle_white"
-                    android:contentDescription="Status"
-                    android:src="@drawable/offlinecard2"
-                    android:layout_gravity="center"
-                    android:layout_marginTop="5dp"/>
+                    >
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="You’re Currently Offline"
-                    android:fontFamily="@font/poppins"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/black"
-                    android:layout_marginStart="12dp"
-                    android:layout_gravity="center"
-                    android:layout_marginTop="5dp"/>
+                    <ImageView
+                        android:id="@+id/quickNewImage"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:src="@drawable/new_sale"
+                        android:contentDescription="icon" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Toggle the switch above to go online and start your deliveries for today."
-                    android:fontFamily="@font/poppins"
-                    android:textSize="11sp"
-                    android:textColor="@color/black"
-                    android:layout_marginStart="12dp"
-                    android:layout_gravity="center"
-                    android:gravity="center" />
+
+                    <TextView
+                        android:layout_marginTop="5dp"
+                        android:layout_height="wrap_content"
+                        android:layout_width="wrap_content"
+                        android:text="New Sale"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/poppins"
+                        android:textSize="11sp"
+                        android:textColor="@color/blackLight"
+                        android:layout_gravity="center"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/addExpenseLayout"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/sub_primary18"
+                    android:background="@drawable/rounded_bg"
+                    android:gravity="center"
+                    android:layout_marginEnd="5dp">
+
+                    <ImageView
+                        android:id="@+id/quickCollectImage"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:src="@drawable/add_expence"
+                        android:contentDescription="icon" />
+
+
+                    <TextView
+                        android:layout_marginTop="5dp"
+                        android:layout_height="wrap_content"
+                        android:layout_width="wrap_content"
+                        android:text="Add an Expense"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/poppins"
+                        android:textSize="11sp"
+                        android:textColor="@color/blackLight"
+                        android:layout_gravity="center"/>
+
+                </LinearLayout>
+
 
             </LinearLayout>
 
-        </androidx.cardview.widget.CardView>
 
-        <TextView
-            android:id="@+id/tvStatesTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="50dp"
-            android:textStyle="bold"
-            android:fontFamily="@font/poppins"
-            android:text="Yesterday’s Summary"
-            android:textColor="@color/primary"
-            android:textSize="22sp" />
-
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="12dp">
-
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginBottom="20dp">
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:id="@+id/pendingshops"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp"
-                android:layout_weight="1"
-                android:backgroundTint="@color/primary20"
-                android:background="@drawable/rounded_bg"
-                android:gravity="center"
-                android:layout_marginEnd="20dp">
-
-                <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:src="@drawable/totalsalesvector"
-                    android:contentDescription="icon" />
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:visibility="gone">
 
                 <TextView
-                    android:id="@+id/tvTotalSales"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
                     android:layout_height="wrap_content"
-                    android:layout_width="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Rs 123456"
-                    android:textStyle="bold"
                     android:fontFamily="@font/poppins"
-                    android:textSize="18sp"
-                    android:textColor="@color/black" />
+                    android:text="Pending Shops"
+                    android:textColor="@color/primary"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:layout_marginLeft="15dp"/>
 
                 <TextView
-                    android:layout_height="wrap_content"
                     android:layout_width="wrap_content"
-                    android:text="Total Sales"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/poppins"
-                    android:textSize="14sp"
-                    android:textColor="@color/blackLight" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp"
-                android:layout_weight="1"
-                android:backgroundTint="@color/sub_primary18"
-                android:background="@drawable/rounded_bg"
-                android:gravity="center">
-
-                <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:src="@drawable/collectedsalevector"
-                    android:contentDescription="icon" />
-
-                <TextView
-                    android:id="@+id/tvCollectedSales"
                     android:layout_height="wrap_content"
-                    android:layout_width="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Rs 123456"
-                    android:textStyle="bold"
                     android:fontFamily="@font/poppins"
-                    android:textSize="18sp"
-                    android:textColor="@color/black" />
-
-                <TextView
-                    android:layout_height="wrap_content"
-                    android:layout_width="wrap_content"
-                    android:text="Collected"
+                    android:text="View All"
+                    android:textColor="@color/sub_primary"
+                    android:textSize="13sp"
                     android:textStyle="bold"
-                    android:fontFamily="@font/poppins"
-                    android:textSize="14sp"
-                    android:textColor="@color/blackLight" />
+                    android:layout_marginRight="10dp"/>
 
             </LinearLayout>
 
 
-        </LinearLayout>
-
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
-            <LinearLayout
-                android:layout_width="0dp"
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvVisitedShops"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp"
-                android:layout_weight="1"
-                android:backgroundTint="@color/pink15"
-                android:background="@drawable/rounded_bg"
-                android:gravity="center"
-                android:layout_marginEnd="20dp">
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="16dp"
+                android:clipToPadding="false"
+                android:clipChildren="false"
+                android:nestedScrollingEnabled="false"
+                android:visibility="gone"/>
 
-                <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:src="@drawable/boxsolidsalesvector"
-                    android:contentDescription="icon" />
 
-                <TextView
-                    android:id="@+id/tvBoxSales"
-                    android:layout_height="wrap_content"
-                    android:layout_width="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="12"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/poppins"
-                    android:textSize="18sp"
-                    android:textColor="@color/black" />
 
-                <TextView
-                    android:layout_height="wrap_content"
-                    android:layout_width="wrap_content"
-                    android:text="Boxes Sold"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/poppins"
-                    android:textSize="14sp"
-                    android:textColor="@color/blackLight" />
 
-            </LinearLayout>
 
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp"
-                android:layout_weight="1"
-                android:backgroundTint="@color/green15"
-                android:background="@drawable/rounded_bg"
-                android:gravity="center">
 
-                <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:src="@drawable/shopvisitedvector"
-                    android:contentDescription="icon" />
 
-                <TextView
-                    android:id="@+id/tvShopvisited"
-                    android:layout_height="wrap_content"
-                    android:layout_width="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="34"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/poppins"
-                    android:textSize="18sp"
-                    android:textColor="@color/black" />
-
-                <TextView
-                    android:layout_height="wrap_content"
-                    android:layout_width="wrap_content"
-                    android:text="Shops Visited"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/poppins"
-                    android:textSize="14sp"
-                    android:textColor="@color/blackLight" />
-
-            </LinearLayout>
 
         </LinearLayout>
 
 
 
-    </LinearLayout>
 
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="50dp"
-            android:textStyle="bold"
-            android:fontFamily="@font/poppins"
-            android:text="Quick Actions"
-            android:textColor="@color/primary"
-            android:textSize="22sp" />
-
-
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="5dp"
-        android:layout_marginBottom="30dp">
-
-        <LinearLayout
-            android:id="@+id/quickNewLayout"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp"
-            android:layout_weight="1"
-            android:background="@drawable/rounded_bg"
-            android:gravity="center"
-            android:layout_marginEnd="5dp">
-
-            <ImageView
-                android:id="@+id/quickNewImage"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:contentDescription="icon" />
-
-
-            <TextView
-                android:layout_marginTop="5dp"
-                android:layout_height="wrap_content"
-                android:layout_width="wrap_content"
-                android:text="New Sales"
-                android:textStyle="bold"
-                android:fontFamily="@font/poppins"
-                android:textSize="10sp"
-                android:textColor="@color/blackLight"
-                android:layout_gravity="center"/>
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/quickCollectLayout"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp"
-            android:layout_weight="1"
-
-            android:background="@drawable/rounded_bg"
-            android:gravity="center"
-            android:layout_marginEnd="5dp">
-
-            <ImageView
-                android:id="@+id/quickCollectImage"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:contentDescription="icon" />
-
-
-            <TextView
-                android:layout_marginTop="5dp"
-                android:layout_height="wrap_content"
-                android:layout_width="wrap_content"
-                android:text="Collect"
-                android:textStyle="bold"
-                android:fontFamily="@font/poppins"
-                android:textSize="10sp"
-                android:textColor="@color/blackLight"
-                android:layout_gravity="center"/>
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/quickShopLayout"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp"
-            android:layout_weight="1"
-            android:background="@drawable/rounded_bg"
-            android:gravity="center"
-            android:layout_marginEnd="5dp">
-
-            <ImageView
-                android:id="@+id/quickShopImage"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:contentDescription="icon" />
-
-
-            <TextView
-                android:layout_marginTop="5dp"
-                android:layout_height="wrap_content"
-                android:layout_width="wrap_content"
-                android:text="My shops"
-                android:textStyle="bold"
-                android:fontFamily="@font/poppins"
-                android:textSize="10sp"
-                android:textColor="@color/blackLight"
-                android:layout_gravity="center"/>
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/quickHistoryLayout"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp"
-            android:layout_weight="1"
-            android:background="@drawable/rounded_bg"
-            android:gravity="center">
-
-            <ImageView
-                android:id="@+id/quickHistoryImage"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:contentDescription="icon" />
-
-
-            <TextView
-                android:layout_marginTop="5dp"
-                android:layout_height="wrap_content"
-                android:layout_width="wrap_content"
-                android:text="History"
-                android:textStyle="bold"
-                android:fontFamily="@font/poppins"
-                android:textSize="10sp"
-                android:textColor="@color/blackLight"
-                android:layout_gravity="center"/>
-
-        </LinearLayout>
-
-    </LinearLayout>
-
-
-
-
-
-    </LinearLayout>
-
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.core.widget.NestedScrollView>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/homevectorsvg"
+        android:title="Home"/>
+
+    <item
+        android:id="@+id/nav_rate"
+        android:icon="@drawable/ratemanagemantsvg"
+        android:title="Rate"/>
+
+    <item
+        android:id="@+id/nav_rider"
+        android:icon="@drawable/ridervectorsvg"
+        android:title="Suppliers"/>
+
+    <item
+        android:id="@+id/nav_areas"
+        android:icon="@drawable/areaiconnavsvg"
+        android:title="Areas"/>
+
+
+
+    <item
+        android:id="@+id/nav_report"
+        android:icon="@drawable/ratemanagemantsvg"
+        android:title="Reports"/>
+
+</menu>

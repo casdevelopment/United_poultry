@@ -6,94 +6,121 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.example.unitedpoultry.History.CollectionHistoryActivity
+import com.example.unitedpoultry.History.ExpenseHistoryActivity
 import com.example.unitedpoultry.History.SaleHistoryActivity
-import com.example.unitedpoultry.History.model.HistoryModel
+import com.example.unitedpoultry.History.model.TransactionItem
 import com.example.unitedpoultry.R
+import java.text.SimpleDateFormat
+import java.util.*
 
 class HistoryAdapter(
-    private val list: MutableList<HistoryModel>
-) : RecyclerView.Adapter<HistoryAdapter.ViewHolder>() {
+    private val transactions: List<TransactionItem>
+) : RecyclerView.Adapter<HistoryAdapter.HistoryViewHolder>() {
 
-    private val originalList = ArrayList(list)
+    inner class HistoryViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val tvShopName: TextView = itemView.findViewById(R.id.tvShopName)
+        val tvDescription: TextView = itemView.findViewById(R.id.tvDescription)
+        val tvAmount: TextView = itemView.findViewById(R.id.tvAmount)
+      //  val tvPaymentType: TextView = itemView.findViewById(R.id.tvPaymentType)
+        val tvDate: TextView = itemView.findViewById(R.id.tvDate)
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+        val ivIcon: ImageView = itemView.findViewById(R.id.ivIcon)
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): HistoryViewHolder {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_history_shop, parent, false)
-        return ViewHolder(view)
+        return HistoryViewHolder(view)
     }
 
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val item = list[position]
-        holder.tvShopName.text = item.name
-        holder.tvDescription.text = item.description
-        holder.tvAmount.text = "Rs. ${item.amount}"
-        holder.tvTime.text = item.time
+    override fun onBindViewHolder(holder: HistoryViewHolder, position: Int) {
 
-        if (item.type.equals("Sale", true)) {
+        val item = transactions[position]
 
-            // Sale → Box icon + black amount
-            holder.ivIcon.setImageResource(R.drawable.boxesvector)
+        if (item.transaction_type.equals("expense", ignoreCase = true)) {
+
+            holder.tvShopName.text = item.description
+            holder.tvDescription.text = "${item.transaction_type}, ${item.payment_type}"
+            holder.tvAmount.text = "Rs ${item.amount}"
+            holder.tvDate.text = formatDate(item.transaction_at)
+
+            holder.ivIcon.setImageResource(R.drawable.expenseiconsvg)
+
             holder.tvAmount.setTextColor(
-                holder.itemView.context.getColor(R.color.black)
+                ContextCompat.getColor(holder.itemView.context, R.color.primary)
             )
 
-        } else if (item.type.equals("Collection", true)) {
+            holder.itemView.setOnClickListener {
+                val context = holder.itemView.context
+                val intent = Intent(context, ExpenseHistoryActivity::class.java)
+                intent.putExtra("ID", item.id)
+                context.startActivity(intent)
+            }
 
-            // Collection → Card icon + green amount
-            holder.ivIcon.setImageResource(R.drawable.activitycardvector)
-            holder.tvAmount.setTextColor(
-                holder.itemView.context.getColor(R.color.green)
-            )
-        }
+        } else {
+
+            holder.tvShopName.text = item.shop_name
+            holder.tvDescription.text = item.description
+            holder.tvAmount.text = "Rs ${item.amount}"
+            holder.tvDate.text = formatDate(item.transaction_at)
 
 
-        holder.itemView.setOnClickListener {
-            val context = holder.itemView.context
-            val intent = if (item.type.equals("Sale", true)) {
-                Intent(context, SaleHistoryActivity::class.java)
+            if (item.transaction_type.equals("sale", ignoreCase = true)) {
+                holder.ivIcon.setImageResource(R.drawable.boxprimarysvg) // your sale icon
+
+                holder.tvAmount.setTextColor(
+                    ContextCompat.getColor(holder.itemView.context, R.color.black)
+                )
+
+                holder.itemView.setOnClickListener {
+                    val context = holder.itemView.context
+                    val intent = Intent(context, SaleHistoryActivity::class.java)
+                    intent.putExtra("ID", item.id)
+                    context.startActivity(intent)
+                }
+
+            } else if (item.transaction_type.equals("collection", ignoreCase = true)) {
+                holder.ivIcon.setImageResource(R.drawable.collectionhistroysvg) // your collection icon
+                holder.tvAmount.setTextColor(
+                    ContextCompat.getColor(holder.itemView.context, R.color.primary)
+                )
+
+                holder.itemView.setOnClickListener {
+                    val context = holder.itemView.context
+                    val intent = Intent(context, CollectionHistoryActivity::class.java)
+                    intent.putExtra("ID", item.id)
+                    context.startActivity(intent)
+                }
             } else {
-                Intent(context, CollectionHistoryActivity::class.java)
+                // Default / unknown type
+                holder.ivIcon.setImageResource(R.drawable.collectionhistroysvg)
+                holder.tvAmount.setTextColor(
+                    ContextCompat.getColor(holder.itemView.context, R.color.black)
+                )
             }
 
-            // Pass data
-            intent.putExtra("name", item.name)
-            intent.putExtra("amount", item.amount)
 
-            context.startActivity(intent)
         }
 
     }
 
-    override fun getItemCount(): Int = list.size
+    override fun getItemCount(): Int = transactions.size
 
-    // 🔥 COMBINED FILTER (Top + Bottom)
-    fun applyFilter(type: String, time: String) {
-        list.clear()
+    // Format date: "2026-03-02 07:28:34" → "2 Mar 2026, 07:28 AM"
+    private fun formatDate(dateStr: String?): String {
+        if (dateStr.isNullOrEmpty()) return ""
+        return try {
+            val serverFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
+            val date = serverFormat.parse(dateStr)
+         //   val displayFormat = SimpleDateFormat("d MMM yyyy, hh:mm a", Locale.getDefault())
 
-        list.addAll(originalList.filter { item ->
-            val typeMatch =
-                type == "All" || item.type.equals(type, true)
-
-            val timeMatch = when (time) {
-                "Today" -> item.day == 0
-                "Week" -> item.day <= 7
-                "Month" -> item.day <= 30
-                else -> true
-            }
-
-            typeMatch && timeMatch
-        })
-
-        notifyDataSetChanged()
-    }
-
-    class ViewHolder(v: View) : RecyclerView.ViewHolder(v) {
-        val tvShopName: TextView = v.findViewById(R.id.tvShopName)
-        val tvDescription: TextView = v.findViewById(R.id.tvDescription)
-        val tvAmount: TextView = v.findViewById(R.id.tvAmount)
-        val tvTime: TextView = v.findViewById(R.id.tvTime)
-        val ivIcon: ImageView = v.findViewById(R.id.ivIcon)
+            val displayFormat = SimpleDateFormat("hh:mm a", Locale.getDefault())
+            displayFormat.format(date!!)
+        } catch (e: Exception) {
+            dateStr
+        }
     }
 }

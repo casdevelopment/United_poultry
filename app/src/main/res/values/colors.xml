@@ -12,6 +12,8 @@
     <color name="gray26">#42C2C2C3</color>
     <color name="grayshade">#697779</color>
     <color name="grayshade25">#40697779</color>
+    <color name="dark">#697779</color>
+    <color name="gray_light">#E6E6E6</color>
 
 
 
@@ -21,8 +23,14 @@
     <color name="white20">#33FFFFFF</color>
 
     <color name="primary">#1D7A84</color>
+    <color name="primaryDark">#125056</color>
     <color name="primary20">#331D7A84</color>
     <color name="primaryLight">#261D7A84</color>
+    <color name="primary9">#EBF3F4</color>
+    <color name="primary40">#661D7A84</color>
+    <color name="primaryBright">#3e8e96</color>
+
+
 
 
 
@@ -34,6 +42,8 @@
 
 
     <color name="pink15">#26FE55D4</color>
+    <color name="pink">#E91E63</color>
+    <color name="pink20">#33E91E63</color>
 
     <color name="green15">#2604D97D</color>
     <color name="green">#00B969</color>
@@ -49,8 +59,9 @@
 
 
     <color name="red">#F0171A</color>
+    <color name="red20">#26F0171A</color>
 
-    <color name="primary9">#EBF3F4</color>
+
 
 
     <color name="sub_primary">#FEAE55</color>
@@ -59,5 +70,27 @@
 
     <color name="mint15">#26D2FFF4</color>
     <color name="mint">#099F79</color>
+    <color name="mint20">#33099F79</color>
+
+    <color name="ice_blue">#F4FEFF</color>
+    <color name="ice_blue15">#26F4FEFF</color>
+
+    <color name="brownn">#D98816</color>
+    <color name="brown20">#33D98816</color>
+
+    <color name="transparent">#00000000</color>
+
+    <color name="pink_lite">#F8E6E4</color>
+    <color name="pink_lite_shade1">#fad7d4</color>
+
+    <color name="orange_lite">#fff3e7</color>
+    <color name="orange_lite_shade1">#FAEAD8</color>
+
+    <color name="blue_lite">#deecfd</color>
+    <color name="blue_lite_shade1">#CEE1F7</color>
+
+    <color name="pink_border">#ef8d86</color>
+    <color name="orange_border">#fece9a</color>
+    <color name="blue_border">#4193f1</color>
 
 </resources>
