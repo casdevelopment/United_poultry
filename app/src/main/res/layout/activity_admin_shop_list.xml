@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout
+<FrameLayout xmlns:tools="http://schemas.android.com/tools"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -66,7 +66,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="20dp"
                     android:fontFamily="@font/poppins"
-                    android:text="Gulberg Shops"
+                    tools:text="Gulberg Shops"
                     android:textColor="@color/white"
                     android:textSize="22sp"
                     android:textStyle="bold" />
@@ -101,7 +101,7 @@
                     android:id="@+id/etSearch"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Search Shops..."
+                    android:hint="@string/search_shops"
                     android:padding="10dp"
                     android:textColor="@color/black"
                     android:textColorHint="@color/black44"
@@ -141,7 +141,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:fontFamily="@font/quicksand"
-                        android:text="All Shops"
+                        android:text="@string/all_shops"
                         android:textColor="@color/primary"
                         android:textSize="18sp"
                         android:textStyle="bold" />
@@ -151,7 +151,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins"
-                        android:text="45 Shops"
+                        tools:text="45 Shops"
                         android:textColor="@color/black"
                         android:textSize="12sp" />
 
@@ -185,7 +185,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="No Records Found"
+                        android:text="@string/no_records_found"
                         android:textSize="18sp"
                         android:textStyle="bold"
                         android:textColor="@color/black"
@@ -194,7 +194,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Try adding new items or refresh the list"
+                        android:text="@string/try_adding_new_items_or_refresh_the_list"
                         android:textSize="14sp"
                         android:textColor="@color/black60"
                         android:layout_marginTop="6dp"/>

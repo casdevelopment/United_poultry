@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<LinearLayout xmlns:tools="http://schemas.android.com/tools"
     xmlns:android="http://schemas.android.com/apk/res/android"
 android:layout_width="match_parent"
 android:layout_height="wrap_content"
@@ -18,7 +18,7 @@ android:orientation="vertical">
         android:layout_width="0dp"
         android:layout_weight="1"
         android:layout_height="wrap_content"
-        android:text="DHA Phase 5"
+        tools:text="DHA Phase 5"
         android:textSize="12sp"
         android:textStyle="bold"
         android:textColor="@color/black75"
@@ -29,7 +29,7 @@ android:orientation="vertical">
         android:id="@+id/tvPercentage"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="75%"
+        tools:text="75%"
         android:textSize="12sp"
         android:textStyle="bold"
         android:textColor="@color/black" />

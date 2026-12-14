@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginBottom="20dp"
-        android:text="Select Date Range"
+        android:text="@string/select_date_range"
         android:textColor="@color/primary"
         android:textSize="20sp"
         android:textStyle="bold" />
@@ -22,7 +22,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="4dp"
-        android:text="From Date"
+        android:text="@string/from_date"
         android:textColor="@color/dark"
         android:textSize="13sp"
         android:textStyle="bold" />
@@ -33,7 +33,7 @@
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:layout_marginBottom="16dp"
-        android:text="Select From Date"
+        android:text="@string/select_from_date"
         android:textAlignment="textStart"
         android:textColor="@color/black"
         app:icon="@android:drawable/ic_menu_my_calendar"
@@ -46,7 +46,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="4dp"
-        android:text="To Date"
+        android:text="@string/to_date"
         android:textColor="@color/dark"
         android:textSize="13sp"
         android:textStyle="bold" />
@@ -57,7 +57,7 @@
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:layout_marginBottom="24dp"
-        android:text="Select To Date"
+        android:text="@string/select_to_date"
         android:textAlignment="textStart"
         android:textColor="@color/black"
         app:icon="@android:drawable/ic_menu_my_calendar"
@@ -72,7 +72,7 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="8dp"
         android:backgroundTint="@color/primary"
-        android:text="Show Report"
+        android:text="@string/show_report"
         android:textColor="@color/white"
         app:cornerRadius="8dp" />
 
@@ -81,7 +81,7 @@
         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Cancel"
+        android:text="@string/cancel"
         android:textColor="@color/primary"
         app:strokeColor="@color/primary"
         app:strokeWidth="1dp"

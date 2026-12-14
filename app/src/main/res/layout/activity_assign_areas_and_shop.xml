@@ -61,7 +61,7 @@
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins"
-                    android:text="Assign Areas &amp; Shops"
+                    android:text="@string/assign_areas_and_shops"
                     android:textColor="@color/black"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -98,7 +98,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/poppins"
-                            android:text="Select Rider"
+                            android:text="@string/select_rider"
                             android:textColor="@color/black"
                             android:textSize="15sp"
                             android:textStyle="bold"
@@ -107,7 +107,7 @@
 
                         <EditText
                             android:id="@+id/etRider"
-                            android:hint="Enter Rider"
+                            android:hint="@string/enter_rider"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:background="@drawable/edit_text_bg_black"
@@ -138,7 +138,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/poppins"
-                            android:text="Select Area"
+                            android:text="@string/select_area"
                             android:textColor="@color/black"
                             android:textSize="15sp"
                             android:textStyle="bold"
@@ -147,7 +147,7 @@
 
                         <EditText
                             android:id="@+id/etArea"
-                            android:hint="Enter Area"
+                            android:hint="@string/enter_area"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:background="@drawable/edit_text_bg_black"
@@ -179,7 +179,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="48dp"
                             android:layout_weight="1"
-                            android:text="Assign Area"
+                            android:text="@string/assign_area"
                             android:textAllCaps="false"
                             android:paddingStart="50dp"
                             android:paddingEnd="50dp"
@@ -225,7 +225,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/poppins"
-                            android:text="Select Shop"
+                            android:text="@string/select_shop"
                             android:textColor="@color/black"
                             android:textSize="15sp"
                             android:textStyle="bold"
@@ -234,7 +234,7 @@
 
                         <EditText
                             android:id="@+id/etShop"
-                            android:hint="Enter Shop"
+                            android:hint="@string/enter_shop"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:background="@drawable/edit_text_bg_black"
@@ -267,7 +267,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="48dp"
                             android:layout_weight="1"
-                            android:text="Assign Shop"
+                            android:text="@string/assign_shop"
                             android:textAllCaps="false"
                             android:paddingStart="50dp"
                             android:paddingEnd="50dp"

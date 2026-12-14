@@ -12,7 +12,7 @@
         android:padding="16dp">
         <TextView
             android:layout_width="match_parent"
-            android:text="Add New Product"
+            android:text="@string/add_new_product"
             android:fontFamily="@font/poppins"
             android:textSize="20dp"
             android:textStyle="bold"
@@ -25,7 +25,7 @@
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Product Name"
+            android:hint="@string/product_name"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -41,7 +41,7 @@
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Packing (e.g., 30 Dozen | 12 Tray)"
+            android:hint="@string/packing_e_g_30_dozen_12_tray"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_marginTop="8dp">
 
@@ -58,7 +58,7 @@
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Eggs Count"
+            android:hint="@string/eggs_count"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_marginTop="8dp">
 
@@ -75,7 +75,7 @@
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Price"
+            android:hint="@string/price"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_marginTop="8dp">
 
@@ -106,7 +106,7 @@
                 android:id="@+id/btnCancel"
                 android:layout_width="0dp"
                 android:layout_height="48dp"
-                android:text="Cancel"
+                android:text="@string/cancel"
                 android:layout_weight="1"
                 android:textAllCaps="false"
                 android:textSize="16sp"
@@ -122,7 +122,7 @@
                 android:layout_width="0dp"
                 android:layout_height="48dp"
                 android:layout_weight="1"
-                android:text="Save"
+                android:text="@string/save"
                 android:textAllCaps="false"
                 android:textSize="12sp"
                 android:textStyle="bold"

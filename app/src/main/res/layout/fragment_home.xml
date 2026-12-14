@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<androidx.core.widget.NestedScrollView
+<androidx.core.widget.NestedScrollView xmlns:tools="http://schemas.android.com/tools"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -52,7 +52,7 @@
                         android:layout_marginTop="16dp"
                         android:layout_marginEnd="50dp"
                         android:fontFamily="@font/quicksand"
-                        android:text="Hello, Ahmed!"
+                        tools:text="Hello, Ahmed!"
                         android:textColor="@color/white"
                         android:textSize="20sp"
                         />
@@ -61,7 +61,7 @@
                         android:id="@+id/tvDescription"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="-"
+                        android:text="@string/txt"
                         android:textSize="12sp"
                         android:textColor="@color/white"
                         android:textStyle="bold"
@@ -144,7 +144,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/quicksand"
-                            android:text="Egg pickup"
+                            android:text="@string/egg_pickup_2"
                             android:textColor="@color/white"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -154,7 +154,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/poppins"
-                            android:text="Daily Stock Collection"
+                            android:text="@string/daily_stock_collection"
                             android:textColor="@color/white74"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -216,7 +216,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Total Picked "
+                        android:text="@string/total_picked_2"
                         android:textSize="14sp"
                         android:textStyle="bold"
                         android:layout_marginStart="12dp"
@@ -256,7 +256,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="No picked items available"
+                            android:text="@string/no_picked_items_available"
                             android:textSize="14sp"
                             android:textStyle="bold"
                             android:textColor="@color/gray"
@@ -266,7 +266,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="Items will appear here when available"
+                            android:text="@string/items_will_appear_here_when_available"
                             android:textSize="12sp"
                             android:textColor="@color/gray"
                             android:fontFamily="@font/poppins" />
@@ -280,7 +280,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Remaining"
+                        android:text="@string/remaining"
                         android:textSize="14sp"
                         android:textStyle="bold"
                         android:layout_marginStart="12dp"
@@ -319,7 +319,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
-                                android:text="No items Remaining"
+                                android:text="@string/no_items_remaining"
                                 android:textSize="14sp"
                                 android:textStyle="bold"
                                 android:textColor="@color/gray"
@@ -329,7 +329,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
-                                android:text="Items will appear here when available"
+                                android:text="@string/items_will_appear_here_when_available"
                                 android:textSize="12sp"
                                 android:textColor="@color/gray"
                                 android:fontFamily="@font/poppins" />
@@ -351,7 +351,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Sabut"
+                        android:text="@string/sabut"
                         android:textSize="18sp"
                         android:textStyle="bold"
                         android:layout_marginStart="12dp"
@@ -376,7 +376,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="Peti"
+                                android:text="@string/peti"
                                 android:textColor="@color/black"
                                 android:textSize="15sp"
                                 android:textStyle="bold"
@@ -393,7 +393,7 @@
                                 android:inputType="number"
                                 android:gravity="center"
                                 android:backgroundTint="@color/primary20"
-                                android:hint="Enter Quantity" />
+                                android:hint="@string/enter_quantity" />
 
                         </LinearLayout>
 
@@ -409,7 +409,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="Tray"
+                                android:text="@string/tray"
                                 android:textColor="@color/black"
                                 android:textSize="15sp"
                                 android:textStyle="bold"
@@ -426,7 +426,7 @@
                                 android:inputType="number"
                                 android:gravity="center"
                                 android:backgroundTint="@color/primary20"
-                                android:hint="Enter Quantity" />
+                                android:hint="@string/enter_quantity" />
 
                         </LinearLayout>
 
@@ -435,7 +435,7 @@
                             android:visibility="gone"
                             android:id="@+id/btSaveSabut"
                             android:textColor="@color/white"
-                            android:text="Return Sabut"
+                            android:text="@string/return_sabut"
                             android:background="@color/primary"
                             android:layout_marginTop="20dp"
                             android:layout_marginBottom="20dp"
@@ -487,7 +487,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
-                                android:text="No items Sabut"
+                                android:text="@string/no_items_sabut"
                                 android:textSize="14sp"
                                 android:textStyle="bold"
                                 android:textColor="@color/gray"
@@ -497,7 +497,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
-                                android:text="Items will appear here when available"
+                                android:text="@string/items_will_appear_here_when_available"
                                 android:textSize="12sp"
                                 android:textColor="@color/gray"
                                 android:fontFamily="@font/poppins" />
@@ -511,7 +511,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Mela"
+                        android:text="@string/mela"
                         android:textSize="18sp"
                         android:textStyle="bold"
                         android:layout_marginStart="12dp"
@@ -537,7 +537,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="Peti"
+                                android:text="@string/peti"
                                 android:textColor="@color/black"
                                 android:textSize="15sp"
                                 android:textStyle="bold"
@@ -554,7 +554,7 @@
                                 android:inputType="number"
                                 android:gravity="center"
                                 android:backgroundTint="@color/primary20"
-                                android:hint="Enter Quantity" />
+                                android:hint="@string/enter_quantity" />
 
                         </LinearLayout>
 
@@ -570,7 +570,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="Tray"
+                                android:text="@string/tray"
                                 android:textColor="@color/black"
                                 android:textSize="15sp"
                                 android:textStyle="bold"
@@ -587,7 +587,7 @@
                                 android:inputType="number"
                                 android:gravity="center"
                                 android:backgroundTint="@color/primary20"
-                                android:hint="Enter Quantity" />
+                                android:hint="@string/enter_quantity" />
 
                         </LinearLayout>
 
@@ -596,7 +596,7 @@
                             android:visibility="gone"
                             android:id="@+id/btSaveMela"
                             android:textColor="@color/white"
-                            android:text="Return Mela"
+                            android:text="@string/return_mela"
                             android:background="@color/primary"
                             android:layout_marginTop="20dp"
                             android:layout_marginBottom="20dp"
@@ -642,7 +642,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="No Expired items"
+                            android:text="@string/no_expired_items"
                             android:textSize="14sp"
                             android:textStyle="bold"
                             android:textColor="@color/gray"
@@ -652,7 +652,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="Items will appear here when available"
+                            android:text="@string/items_will_appear_here_when_available"
                             android:textSize="12sp"
                             android:textColor="@color/gray"
                             android:fontFamily="@font/poppins" />
@@ -677,7 +677,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Toota"
+                        android:text="@string/toota"
                         android:textSize="18sp"
                         android:textStyle="bold"
                         android:layout_marginStart="12dp"
@@ -703,7 +703,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="Peti"
+                                android:text="@string/peti"
                                 android:textColor="@color/black"
                                 android:textSize="15sp"
                                 android:textStyle="bold"
@@ -720,7 +720,7 @@
                                 android:inputType="number"
                                 android:gravity="center"
                                 android:backgroundTint="@color/primary20"
-                                android:hint="Enter Quantity" />
+                                android:hint="@string/enter_quantity" />
 
                         </LinearLayout>
 
@@ -736,7 +736,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="Tray"
+                                android:text="@string/tray"
                                 android:textColor="@color/black"
                                 android:textSize="15sp"
                                 android:textStyle="bold"
@@ -753,7 +753,7 @@
                                 android:inputType="number"
                                 android:gravity="center"
                                 android:backgroundTint="@color/primary20"
-                                android:hint="Enter Quantity" />
+                                android:hint="@string/enter_quantity" />
 
                         </LinearLayout>
 
@@ -762,7 +762,7 @@
                             android:visibility="gone"
                             android:id="@+id/btSaveToota"
                             android:textColor="@color/white"
-                            android:text="Return Toota"
+                            android:text="@string/return_toota"
                             android:background="@color/primary"
                             android:layout_marginTop="20dp"
                             android:layout_marginBottom="20dp"
@@ -820,7 +820,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="No Returned items"
+                            android:text="@string/no_returned_items"
                             android:textSize="14sp"
                             android:textStyle="bold"
                             android:textColor="@color/gray"
@@ -830,7 +830,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="Items will appear here when available"
+                            android:text="@string/items_will_appear_here_when_available"
                             android:textSize="12sp"
                             android:textColor="@color/gray"
                             android:fontFamily="@font/poppins" />
@@ -843,7 +843,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Liquid"
+                        android:text="@string/liquid"
                         android:textSize="18sp"
                         android:textStyle="bold"
                         android:layout_marginStart="12dp"
@@ -864,7 +864,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/poppins"
-                            android:text="Enter Value"
+                            android:text="@string/enter_value"
                             android:textColor="@color/black"
                             android:textSize="15sp"
                             android:textStyle="bold"
@@ -881,7 +881,7 @@
                             android:inputType="number"
                             android:gravity="center"
                             android:backgroundTint="@color/primary20"
-                            android:hint="Enter Quantity in KG" />
+                            android:hint="@string/enter_quantity_in_kg" />
 
                     </LinearLayout>
 
@@ -889,7 +889,7 @@
                     <androidx.appcompat.widget.AppCompatButton
                         android:id="@+id/btSaveReturn"
                         android:textColor="@color/white"
-                        android:text="Return"
+                        android:text="@string/txt_return"
                         android:background="@color/primary"
                         android:layout_marginTop="20dp"
                         android:layout_marginBottom="20dp"
@@ -923,7 +923,7 @@
                                 android:id="@+id/tvLiquidQuantity"
                                 android:layout_height="wrap_content"
                                 android:layout_width="match_parent"
-                                android:text="-"
+                                android:text="@string/txt"
                                 android:layout_marginTop="8dp"
                                 android:textStyle="bold"
                                 android:fontFamily="@font/poppins"
@@ -934,7 +934,7 @@
                             <TextView
                                 android:layout_height="wrap_content"
                                 android:layout_width="match_parent"
-                                android:text="Kgs"
+                                android:text="@string/kgs"
                                 android:textStyle="bold"
                                 android:fontFamily="@font/poppins"
                                 android:textSize="12sp"
@@ -1280,7 +1280,7 @@
                         android:layout_width="0dp"
                         android:layout_weight="1"
                         android:layout_height="wrap_content"
-                        android:text="Picked Products"
+                        android:text="@string/picked_products"
                         android:textSize="20sp"
                         android:textStyle="bold"
                         android:textColor="@color/primary"
@@ -1290,7 +1290,7 @@
                         android:id="@+id/tvTotalEggs"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="-"
+                        android:text="@string/txt"
                         android:textSize="14sp"
                         android:textStyle="bold"
                         android:textColor="@color/black60"
@@ -1325,7 +1325,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="No products picked yet!"
+                        android:text="@string/no_products_picked_yet"
                         android:textSize="16sp"
                         android:textColor="@color/gray"
                         android:layout_marginTop="13dp"
@@ -1376,7 +1376,7 @@
                                 android:layout_width="0dp"
                                 android:layout_weight="1"
                                 android:layout_height="wrap_content"
-                                android:text="Return Eggs"
+                                android:text="@string/return_eggs"
                                 android:textSize="14sp"
                                 android:textStyle="bold"
                                 android:textColor="@color/black"
@@ -1396,7 +1396,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Damaged, extra or rejected stock"
+                                android:text="@string/damaged_extra_or_rejected_stock"
                                 android:textSize="11sp"
                                 android:textColor="@color/gray"
                                 android:fontFamily="@font/poppins" />
@@ -1409,7 +1409,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="OPEN"
+                        android:text="@string/open"
                         android:textSize="12sp"
                         android:textStyle="bold"
                         android:textColor="@color/sub_primary"
@@ -1462,7 +1462,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_width="wrap_content"
                                 android:layout_marginTop="8dp"
-                                android:text="Total Picked"
+                                android:text="@string/total_picked"
                                 android:textStyle="bold"
                                 android:fontFamily="@font/poppins"
                                 android:textSize="16sp"
@@ -1472,7 +1472,7 @@
                                 android:id="@+id/totalPicked"
                                 android:layout_height="wrap_content"
                                 android:layout_width="wrap_content"
-                                android:text="26000"
+                                android:text="@string/txt_26000"
                                 android:textStyle="bold"
                                 android:fontFamily="@font/poppins"
                                 android:textSize="14sp"
@@ -1493,7 +1493,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_width="wrap_content"
                                 android:layout_marginTop="8dp"
-                                android:text="Remaining"
+                                android:text="@string/remaining"
                                 android:textStyle="bold"
                                 android:fontFamily="@font/poppins"
                                 android:textSize="16sp"
@@ -1502,7 +1502,7 @@
                             <TextView
                                 android:layout_height="wrap_content"
                                 android:layout_width="wrap_content"
-                                android:text="-"
+                                android:text="@string/txt"
                                 android:textStyle="bold"
                                 android:fontFamily="@font/poppins"
                                 android:textSize="14sp"
@@ -1544,7 +1544,7 @@
                             <TextView
                                 android:layout_height="wrap_content"
                                 android:layout_width="wrap_content"
-                                android:text="Eggs Sold"
+                                android:text="@string/eggs_sold"
                                 android:textStyle="bold"
                                 android:fontFamily="@font/poppins"
                                 android:textSize="12sp"
@@ -1577,7 +1577,7 @@
                             <TextView
                                 android:layout_height="wrap_content"
                                 android:layout_width="wrap_content"
-                                android:text="Returned"
+                                android:text="@string/returned"
                                 android:textStyle="bold"
                                 android:fontFamily="@font/poppins"
                                 android:textSize="12sp"
@@ -1609,7 +1609,7 @@
                             <TextView
                                 android:layout_height="wrap_content"
                                 android:layout_width="wrap_content"
-                                android:text="Waste"
+                                android:text="@string/waste"
                                 android:textStyle="bold"
                                 android:fontFamily="@font/poppins"
                                 android:textSize="12sp"
@@ -1647,7 +1647,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Return/Exchange"
+                                android:text="@string/return_exchange"
                                 android:textStyle="bold"
                                 android:fontFamily="@font/poppins"
                                 android:textSize="16sp"
@@ -1674,7 +1674,7 @@
                 android:layout_marginEnd="50dp"
                 android:textStyle="bold"
                 android:fontFamily="@font/poppins"
-                android:text="Todays Payment Stats"
+                android:text="@string/todays_payment_stats"
                 android:textColor="@color/primary"
                 android:textSize="20sp"
                 android:visibility="gone"/>
@@ -1718,7 +1718,7 @@
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="-"
+                            android:text="@string/txt"
                             android:textStyle="bold"
                             android:fontFamily="@font/poppins"
                             android:textSize="16sp"
@@ -1727,7 +1727,7 @@
                         <TextView
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
-                            android:text="Total Amount"
+                            android:text="@string/total_amount"
                             android:textStyle="bold"
                             android:fontFamily="@font/poppins"
                             android:textSize="13sp"
@@ -1757,7 +1757,7 @@
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="-"
+                            android:text="@string/txt"
                             android:textStyle="bold"
                             android:fontFamily="@font/poppins"
                             android:textSize="16sp"
@@ -1766,7 +1766,7 @@
                         <TextView
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
-                            android:text="Total Eggs Sold"
+                            android:text="@string/total_eggs_sold"
                             android:textStyle="bold"
                             android:fontFamily="@font/poppins"
                             android:textSize="13sp"
@@ -1807,7 +1807,7 @@
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="-"
+                            android:text="@string/txt"
                             android:textStyle="bold"
                             android:fontFamily="@font/poppins"
                             android:textSize="16sp"
@@ -1816,7 +1816,7 @@
                         <TextView
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
-                            android:text="Payment received"
+                            android:text="@string/payment_received"
                             android:textStyle="bold"
                             android:fontFamily="@font/poppins"
                             android:textSize="13sp"
@@ -1846,7 +1846,7 @@
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="-"
+                            android:text="@string/txt"
                             android:textStyle="bold"
                             android:fontFamily="@font/poppins"
                             android:textSize="16sp"
@@ -1855,7 +1855,7 @@
                         <TextView
                             android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
-                            android:text="Due payment"
+                            android:text="@string/due_payment"
                             android:textStyle="bold"
                             android:fontFamily="@font/poppins"
                             android:textSize="13sp"
@@ -1876,7 +1876,7 @@
                 android:layout_marginEnd="50dp"
                 android:textStyle="bold"
                 android:fontFamily="@font/poppins"
-                android:text="Quick Actions"
+                android:text="@string/quick_actions"
                 android:textColor="@color/primary"
                 android:textSize="20sp" />
 
@@ -1913,7 +1913,7 @@
                         android:layout_marginTop="5dp"
                         android:layout_height="wrap_content"
                         android:layout_width="wrap_content"
-                        android:text="New Sale"
+                        android:text="@string/new_sale"
                         android:textStyle="bold"
                         android:fontFamily="@font/poppins"
                         android:textSize="11sp"
@@ -1946,7 +1946,7 @@
                         android:layout_marginTop="5dp"
                         android:layout_height="wrap_content"
                         android:layout_width="wrap_content"
-                        android:text="Add an Expense"
+                        android:text="@string/add_an_expense"
                         android:textStyle="bold"
                         android:fontFamily="@font/poppins"
                         android:textSize="11sp"
@@ -1973,7 +1973,7 @@
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins"
-                    android:text="Pending Shops"
+                    android:text="@string/pending_shops"
                     android:textColor="@color/primary"
                     android:textSize="17sp"
                     android:textStyle="bold"
@@ -1983,7 +1983,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins"
-                    android:text="View All"
+                    android:text="@string/view_all"
                     android:textColor="@color/sub_primary"
                     android:textSize="13sp"
                     android:textStyle="bold"

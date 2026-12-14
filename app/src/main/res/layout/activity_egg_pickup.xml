@@ -63,7 +63,7 @@
             android:layout_weight="1"
             android:layout_height="wrap_content"
             android:fontFamily="@font/poppins"
-            android:text="Egg Pickup"
+            android:text="@string/egg_pickup"
             android:textColor="@color/black"
             android:textSize="20sp"
             android:textStyle="bold" />
@@ -212,7 +212,7 @@
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:layout_weight="1"
-        android:text="Save Picked"
+        android:text="@string/save_picked"
         android:textAllCaps="false"
         android:textSize="16sp"
         android:textStyle="bold"

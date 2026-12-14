@@ -64,7 +64,7 @@
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins"
-                    android:text="Add New Area"
+                    android:text="@string/add_new_area"
                     android:textColor="@color/black"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -85,7 +85,7 @@
                         android:id="@+id/capsuleText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Admin"
+                        android:text="@string/admin"
                         android:textSize="8sp"
                         android:textStyle="bold"
                         android:textColor="@color/sub_primary"
@@ -115,14 +115,14 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppins"
-                android:text="Area Name"
+                android:text="@string/area_name"
                 android:textColor="@color/black"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
             <EditText
                 android:id="@+id/etAreaName"
-                android:hint="Enter area name"
+                android:hint="@string/enter_area_name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/edit_text_bg_black"
@@ -152,7 +152,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppins"
-                android:text="Description"
+                android:text="@string/description"
                 android:textColor="@color/black"
                 android:textSize="15sp"
                 android:textStyle="bold"
@@ -162,7 +162,7 @@
 
             <EditText
                 android:id="@+id/etDescription"
-                android:hint="Enter area description (optional)"
+                android:hint="@string/enter_area_description_optional"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="90dp"
@@ -192,7 +192,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppins"
-                android:text="City"
+                android:text="@string/city"
                 android:textColor="@color/black"
                 android:textSize="15sp"
                 android:textStyle="bold"
@@ -201,7 +201,7 @@
 
             <EditText
                 android:id="@+id/etCity"
-                android:hint="Enter City"
+                android:hint="@string/enter_city"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/edit_text_bg_black"
@@ -256,7 +256,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/poppins"
-                            android:text="Active Status"
+                            android:text="@string/active_status"
                             android:textColor="@color/black"
                             android:textSize="14sp"
                             android:textStyle="bold" />
@@ -266,7 +266,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/poppins"
-                            android:text="Enable this area for deliveries"
+                            android:text="@string/enable_this_area_for_deliveries"
                             android:textColor="@color/black"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -307,7 +307,7 @@
                     android:id="@+id/btnCancel"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
-                    android:text="Cancel"
+                    android:text="@string/cancel"
                     android:layout_weight="1"
                     android:textAllCaps="false"
                     android:textSize="16sp"
@@ -325,7 +325,7 @@
                     android:layout_width="0dp"
                     android:layout_height="48dp"
                     android:layout_weight="1"
-                    android:text="Save Area"
+                    android:text="@string/save_area"
                     android:textAllCaps="false"
                     android:textSize="16sp"
                     android:textStyle="bold"

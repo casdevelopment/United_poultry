@@ -2,8 +2,8 @@ package com.example.unitedpoultry.network.retrofit
 
 import android.content.Context
 import android.content.Intent
-import android.util.Log
 import android.widget.Toast
+import com.example.unitedpoultry.BuildConfig
 import com.example.unitedpoultry.Splash.SplashActivity
 import com.example.unitedpoultry.network.api.ApiInterface
 import com.example.unitedpoultry.util.AppConstants
@@ -26,22 +26,44 @@ fun provideRetrofit(okHttpClient: OkHttpClient): Retrofit {
         .build()
 }
 
+// Calls that are made before the user has a session; a 401 from these means
+// wrong credentials or OTP, not an expired session.
+private val AUTH_PATHS = listOf("login", "admin/forgot-password", "admin/verify-otp", "admin/reset-password")
+private val sessionLock = Any()
+
+/**
+ * Returns true only for the first 401 received with the current token, and clears the
+ * in-memory token so other requests that fail with the same token don't log out again.
+ */
+private fun isSessionExpired(path: String, sentToken: String): Boolean {
+    if (sentToken.isBlank() || AUTH_PATHS.any { path.endsWith("/$it") }) return false
+    synchronized(sessionLock) {
+        if (AppConstants.AUTH_TOKEN != sentToken) return false
+        AppConstants.AUTH_TOKEN = ""
+        return true
+    }
+}
+
 fun provideOkHttpClient(context: Context): OkHttpClient {
 
-    val interceptor = HttpLoggingInterceptor()
+    // Log requests only in debug builds, and never log the auth token.
+    val interceptor = HttpLoggingInterceptor().apply {
+        level = if (BuildConfig.DEBUG) HttpLoggingInterceptor.Level.BODY else HttpLoggingInterceptor.Level.NONE
+        redactHeader("Authorization")
+    }
     return OkHttpClient.Builder()
-        .addInterceptor(interceptor.setLevel(HttpLoggingInterceptor.Level.BODY))
+        .addInterceptor(interceptor)
         .addInterceptor { chain ->
             val original = chain.request()
             val request = original.newBuilder()
 
-            Log.v("AUTH_TOKEN","AUTH_TOKEN "+ AppConstants.AUTH_TOKEN)
+            val token = AppConstants.AUTH_TOKEN
             //request.addHeader("Authorization", AppConstants.Bearer + " " + AppConstants.AUTH_TOKEN)
-            request.addHeader("Authorization",  AppConstants.AUTH_TOKEN)
+            request.addHeader("Authorization", token)
             request.addHeader("Accept", "application/json")
             val response = chain.proceed(request.build())
 
-            if (response.code==401){
+            if (response.code == 401 && isSessionExpired(original.url.encodedPath, token)) {
                 CoroutineScope(Dispatchers.Main).launch {
                     Toast.makeText(context, "Your session has expired!, Please Login again", Toast.LENGTH_LONG).show()
                     val i = Intent(context, SplashActivity::class.java)

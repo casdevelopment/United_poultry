@@ -49,7 +49,7 @@
                     android:layout_marginLeft="35dp"
                     android:layout_weight="1"
                     android:fontFamily="@font/poppins"
-                    android:text="Area Report"
+                    android:text="@string/area_report"
                     android:textColor="@color/white"
                     android:textSize="24sp"
                     android:textStyle="bold" />
@@ -79,7 +79,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Today"
+                        android:text="@string/today"
                         android:paddingVertical="8dp"
                         android:layout_marginEnd="6dp"
                         android:textStyle="bold"
@@ -92,7 +92,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Week"
+                        android:text="@string/week"
                         android:paddingVertical="8dp"
                         android:layout_marginEnd="6dp"
                         android:textStyle="bold"
@@ -105,7 +105,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Month"
+                        android:text="@string/month"
                         android:paddingVertical="8dp"
                         android:textStyle="bold"
                         android:textColor="@color/black60"
@@ -139,7 +139,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="Total Sales ( All Areas)"
+                                android:text="@string/total_sales_all_areas"
                                 android:textColor="@color/black75"
                                 android:textSize="12sp" />
 
@@ -147,7 +147,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="Rs. 580,000"
+                                android:text="@string/rs_580_000"
                                 android:textColor="@color/black"
                                 android:textStyle="bold"
                                 android:textSize="14sp" />
@@ -165,7 +165,7 @@
                                     android:layout_width="0dp"
                                     android:layout_weight="1"
                                     android:layout_height="wrap_content"
-                                    android:text="DHA Phase 5"
+                                    android:text="@string/dha_phase_5"
                                     android:textStyle="bold"
                                     android:textSize="14sp"
                                     android:textColor="@color/black60"/>
@@ -175,7 +175,7 @@
                                     android:id="@+id/tvAssignedShops"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Rs. 245000 (42%)"
+                                    android:text="@string/rs_245000_42"
                                     android:textStyle="bold"
                                     android:textSize="14sp"
                                     android:textColor="@color/black"/>
@@ -208,7 +208,7 @@
                                     android:layout_width="0dp"
                                     android:layout_weight="1"
                                     android:layout_height="wrap_content"
-                                    android:text="Gulberg"
+                                    android:text="@string/gulberg"
                                     android:textStyle="bold"
                                     android:textSize="14sp"
                                     android:textColor="@color/black60"/>
@@ -218,7 +218,7 @@
 
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Rs. 185000 (32%)"
+                                    android:text="@string/rs_185000_32"
                                     android:textStyle="bold"
                                     android:textSize="14sp"
                                     android:textColor="@color/black"/>
@@ -251,7 +251,7 @@
                                     android:layout_width="0dp"
                                     android:layout_weight="1"
                                     android:layout_height="wrap_content"
-                                    android:text="Model Town"
+                                    android:text="@string/model_town"
                                     android:textStyle="bold"
                                     android:textSize="14sp"
                                     android:textColor="@color/black60"/>
@@ -261,7 +261,7 @@
 
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Rs. 150,000 (26%)"
+                                    android:text="@string/rs_150_000_26"
                                     android:textStyle="bold"
                                     android:textSize="14sp"
                                     android:textColor="@color/black"/>
@@ -298,7 +298,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins"
-                    android:text="Area Details"
+                    android:text="@string/area_details"
                     android:textColor="@color/black"
                     android:layout_marginTop="20dp"
                     android:layout_marginBottom="10dp"
@@ -328,7 +328,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="AREA"
+                                android:text="@string/area_2"
                                 android:textColor="@color/black60"
                                 android:textStyle="bold" />
 
@@ -336,7 +336,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="SHOPS"
+                                android:text="@string/shops"
                                 android:textColor="@color/black60"
                                 android:textStyle="bold"
                                 android:gravity="center"/>
@@ -345,7 +345,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="SALES"
+                                android:text="@string/sales"
                                 android:textColor="@color/black60"
                                 android:textStyle="bold"
                                 android:gravity="center"/>
@@ -354,7 +354,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="RCVBL"
+                                android:text="@string/rcvbl"
                                 android:textColor="@color/black60"
                                 android:textStyle="bold"
                                 android:gravity="center"/>
@@ -371,7 +371,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="DHA Phase 5"
+                                android:text="@string/dha_phase_5"
                                 android:textColor="@color/black"
                                 android:textStyle="bold"
                                 />
@@ -380,7 +380,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="52"
+                                android:text="@string/txt_52"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
 
@@ -388,14 +388,14 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="520000"
+                                android:text="@string/txt_520000"
                                 android:textColor="@color/primary"
                                 android:gravity="center"/>
                             <TextView
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="85000"
+                                android:text="@string/txt_85000"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
                         </LinearLayout>
@@ -417,7 +417,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Gulberg"
+                                android:text="@string/gulberg"
                                 android:textColor="@color/black"
                                 android:textStyle="bold"
                                 />
@@ -426,7 +426,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="45"
+                                android:text="@string/txt_45"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
 
@@ -434,14 +434,14 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="445000"
+                                android:text="@string/txt_445000"
                                 android:textColor="@color/primary"
                                 android:gravity="center"/>
                             <TextView
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="125000"
+                                android:text="@string/txt_125000"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
                         </LinearLayout>
@@ -463,7 +463,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Model Town"
+                                android:text="@string/model_town"
                                 android:textColor="@color/black"
                                 android:textStyle="bold"
                                 />
@@ -472,7 +472,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="38"
+                                android:text="@string/txt_38"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
 
@@ -480,14 +480,14 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="380000"
+                                android:text="@string/txt_380000"
                                 android:textColor="@color/primary"
                                 android:gravity="center"/>
                             <TextView
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="89000"
+                                android:text="@string/txt_89000"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
                         </LinearLayout>
@@ -509,7 +509,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Johar Town"
+                                android:text="@string/johar_town"
                                 android:textColor="@color/black"
                                 android:textStyle="bold"
                                 />
@@ -518,7 +518,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="41"
+                                android:text="@string/txt_41"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
 
@@ -526,14 +526,14 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="375000"
+                                android:text="@string/txt_375000"
                                 android:textColor="@color/primary"
                                 android:gravity="center"/>
                             <TextView
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="156000"
+                                android:text="@string/txt_156000"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
                         </LinearLayout>
@@ -545,7 +545,7 @@
                     android:id="@+id/btnViewShops"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
-                    android:text="Export Report"
+                    android:text="@string/export_report"
                     android:textAllCaps="false"
                     android:textSize="16sp"
                     android:layout_marginTop="40dp"

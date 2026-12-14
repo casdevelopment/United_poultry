@@ -27,7 +27,7 @@
     android:id="@+id/tvTitle"
     android:layout_width="0dp"
     android:layout_height="wrap_content"
-    android:text="Experience Fast and Reliable Delivery "
+    android:text="@string/experience_fast_and_reliable_delivery"
     android:textSize="22sp"
     android:textColor="@color/black"
     android:fontFamily="@font/poppins"

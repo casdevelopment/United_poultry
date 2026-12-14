@@ -48,7 +48,7 @@
             android:layout_weight="1"
             android:layout_height="wrap_content"
             android:fontFamily="@font/poppins"
-            android:text="Waste Product"
+            android:text="@string/waste_product"
             android:textColor="@color/black"
             android:textSize="20sp"
             android:textStyle="bold" />
@@ -72,7 +72,7 @@
         android:id="@+id/btnDeleteShops"
         android:layout_width="0dp"
         android:layout_height="48dp"
-        android:text="Save"
+        android:text="@string/save"
         android:textAllCaps="false"
         android:textStyle="bold"
         android:textColor="@color/white"

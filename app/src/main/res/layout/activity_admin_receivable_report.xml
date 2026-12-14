@@ -49,7 +49,7 @@
                     android:layout_marginLeft="35dp"
                     android:layout_weight="1"
                     android:fontFamily="@font/poppins"
-                    android:text="Receivables"
+                    android:text="@string/receivables"
                     android:textColor="@color/white"
                     android:textSize="24sp"
                     android:textStyle="bold" />
@@ -108,7 +108,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/poppins"
-                            android:text="Total Outstanding"
+                            android:text="@string/total_outstanding"
                             android:textColor="@color/black75"
                             android:textSize="12sp" />
 
@@ -116,7 +116,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/poppins"
-                            android:text="Rs. 580,000"
+                            android:text="@string/rs_580_000"
                             android:textColor="@color/black"
                             android:textStyle="bold"
                             android:textSize="14sp" />
@@ -134,7 +134,7 @@
                                 android:layout_width="0dp"
                                 android:layout_weight="1"
                                 android:layout_height="wrap_content"
-                                android:text="Current (0-7 days)"
+                                android:text="@string/current_0_7_days"
                                 android:textStyle="bold"
                                 android:textSize="14sp"
                                 android:textColor="@color/black60"/>
@@ -144,7 +144,7 @@
                                 android:id="@+id/tvAssignedShops"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Rs. 245000 (42%)"
+                                android:text="@string/rs_245000_42"
                                 android:textStyle="bold"
                                 android:textSize="14sp"
                                 android:textColor="@color/black"/>
@@ -177,7 +177,7 @@
                                 android:layout_width="0dp"
                                 android:layout_weight="1"
                                 android:layout_height="wrap_content"
-                                android:text="Due Soon (8-15 days)"
+                                android:text="@string/due_soon_8_15_days"
                                 android:textStyle="bold"
                                 android:textSize="14sp"
                                 android:textColor="@color/black60"/>
@@ -187,7 +187,7 @@
 
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Rs. 185000 (32%)"
+                                android:text="@string/rs_185000_32"
                                 android:textStyle="bold"
                                 android:textSize="14sp"
                                 android:textColor="@color/black"/>
@@ -220,7 +220,7 @@
                                 android:layout_width="0dp"
                                 android:layout_weight="1"
                                 android:layout_height="wrap_content"
-                                android:text="Overdue (15+ days)"
+                                android:text="@string/overdue_15_days"
                                 android:textStyle="bold"
                                 android:textSize="14sp"
                                 android:textColor="@color/black60"/>
@@ -230,7 +230,7 @@
 
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Rs. 150,000 (26%)"
+                                android:text="@string/rs_150_000_26"
                                 android:textStyle="bold"
                                 android:textSize="14sp"
                                 android:textColor="@color/black"/>
@@ -267,7 +267,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppins"
-                android:text="Top Outstanding"
+                android:text="@string/top_outstanding"
                 android:textColor="@color/black"
                 android:layout_marginTop="20dp"
                 android:layout_marginBottom="10dp"
@@ -297,7 +297,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Shop"
+                            android:text="@string/shop_2"
                             android:textColor="@color/black60"
                             android:textStyle="bold" />
 
@@ -305,7 +305,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Amount"
+                            android:text="@string/amount"
                             android:textColor="@color/black60"
                             android:textStyle="bold"
                             android:gravity="center"/>
@@ -314,7 +314,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Days"
+                            android:text="@string/days"
                             android:textColor="@color/black60"
                             android:textStyle="bold"
                             android:gravity="center"/>
@@ -331,7 +331,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Carrefour Express"
+                            android:text="@string/carrefour_express"
                             android:textColor="@color/black"
                             android:textStyle="bold"
                             />
@@ -340,7 +340,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Rs. 5000"
+                            android:text="@string/rs_5000"
                             android:textColor="@android:color/black"
                             android:gravity="center"/>
 
@@ -348,7 +348,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="2"
+                            android:text="@string/txt_2"
                             android:textColor="@android:color/black"
                             android:gravity="center"/>
                     </LinearLayout>
@@ -370,7 +370,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Metro Cash"
+                            android:text="@string/metro_cash"
                             android:textColor="@color/black"
                             android:textStyle="bold"
                             />
@@ -379,7 +379,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Rs. 7000"
+                            android:text="@string/rs_7000"
                             android:textColor="@android:color/black"
                             android:gravity="center"/>
 
@@ -387,7 +387,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="3"
+                            android:text="@string/txt_3"
                             android:textColor="@android:color/black"
                             android:gravity="center"/>
                     </LinearLayout>
@@ -409,7 +409,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Al-Fatah Main"
+                            android:text="@string/al_fatah_main"
                             android:textColor="@color/black"
                             android:textStyle="bold"
                             />
@@ -418,7 +418,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Rs. 12000"
+                            android:text="@string/rs_12000"
                             android:textColor="@android:color/black"
                             android:gravity="center"/>
 
@@ -426,7 +426,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="1"
+                            android:text="@string/txt_1"
                             android:textColor="@android:color/black"
                             android:gravity="center"/>
                     </LinearLayout>
@@ -448,7 +448,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Green Valley"
+                            android:text="@string/green_valley"
                             android:textColor="@color/black"
                             android:textStyle="bold"
                             />
@@ -457,7 +457,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Rs. 15000"
+                            android:text="@string/rs_15000_2"
                             android:textColor="@android:color/black"
                             android:gravity="center"/>
 
@@ -465,7 +465,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="4"
+                            android:text="@string/txt_4"
                             android:textColor="@android:color/black"
                             android:gravity="center"/>
                     </LinearLayout>
@@ -477,7 +477,7 @@
                 android:id="@+id/btnViewShops"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:text="Export Report"
+                android:text="@string/export_report"
                 android:textAllCaps="false"
                 android:textSize="16sp"
                 android:layout_marginTop="40dp"

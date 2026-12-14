@@ -90,7 +90,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins"
-                    android:text="-"
+                    android:text="@string/txt"
                     android:textColor="@color/black75"
                     android:textSize="12sp"
                     android:layout_marginLeft="5dp"

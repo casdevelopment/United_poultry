@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<LinearLayout xmlns:tools="http://schemas.android.com/tools"
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -28,7 +28,7 @@
             android:id="@+id/tvTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Purchase"
+            android:text="@string/purchase"
             android:textSize="15sp"
             android:textStyle="bold"
             android:textColor="@color/black"
@@ -39,7 +39,7 @@
             android:id="@+id/tvDateTime"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="3 days ago, 10:35 PM"
+            tools:text="3 days ago, 10:35 PM"
             android:fontFamily="@font/poppins"
             android:textSize="12sp"
             android:textColor="@color/black75"/>
@@ -56,7 +56,7 @@
             android:id="@+id/tvAmount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Rs 12000"
+            tools:text="Rs 12000"
             android:textSize="15sp"
             android:textStyle="bold"
             android:textColor="@color/black"
@@ -67,7 +67,7 @@
             android:id="@+id/tvMethod"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Cash"
+            android:text="@string/cash"
             android:fontFamily="@font/poppins"
             android:textSize="12sp"
             android:textColor="@color/black75"

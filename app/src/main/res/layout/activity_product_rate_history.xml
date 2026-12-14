@@ -63,7 +63,7 @@
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins"
-                    android:text="Product Rate History"
+                    android:text="@string/product_rate_history"
                     android:textColor="@color/black"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -104,7 +104,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="No picked items available"
+                        android:text="@string/no_picked_items_available"
                         android:textSize="14sp"
                         android:textStyle="bold"
                         android:textColor="@color/gray"
@@ -114,7 +114,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Items will appear here when available"
+                        android:text="@string/items_will_appear_here_when_available"
                         android:textSize="12sp"
                         android:textColor="@color/gray"
                         android:fontFamily="@font/poppins" />

@@ -64,7 +64,7 @@
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins"
-                    android:text="Edit Supplier"
+                    android:text="@string/edit_supplier"
                     android:textColor="@color/black"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -85,7 +85,7 @@
                         android:id="@+id/capsuleText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Admin"
+                        android:text="@string/admin"
                         android:textSize="8sp"
                         android:textStyle="bold"
                         android:textColor="@color/sub_primary"
@@ -144,7 +144,7 @@
                                 android:layout_weight="1"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="Personal Information"
+                                android:text="@string/personal_information"
                                 android:textColor="@color/black"
                                 android:textSize="16sp"
                                 android:textStyle="bold"
@@ -158,14 +158,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/poppins"
-                            android:text="Full Name"
+                            android:text="@string/full_name"
                             android:textColor="@color/black"
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
                         <EditText
                             android:id="@+id/etName"
-                            android:hint="Enter full name"
+                            android:hint="@string/enter_full_name"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:background="@drawable/edit_text_bg_black"
@@ -194,14 +194,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/poppins"
-                            android:text="CNIC"
+                            android:text="@string/cnic"
                             android:textColor="@color/black"
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
                         <EditText
                             android:id="@+id/etCnic"
-                            android:hint="Enter Cnic"
+                            android:hint="@string/enter_cnic"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:background="@drawable/edit_text_bg_black"
@@ -231,14 +231,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/poppins"
-                            android:text="Phone Number "
+                            android:text="@string/phone_number"
                             android:textColor="@color/black"
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
                         <EditText
                             android:id="@+id/etPhoneNumber"
-                            android:hint="Enter Phone Number"
+                            android:hint="@string/enter_phone_number"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:background="@drawable/edit_text_bg_black"
@@ -269,14 +269,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/poppins"
-                            android:text="Address"
+                            android:text="@string/address"
                             android:textColor="@color/black"
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
                         <EditText
                             android:id="@+id/etAddress"
-                            android:hint="Enter Address"
+                            android:hint="@string/enter_address"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:background="@drawable/edit_text_bg_black"
@@ -307,7 +307,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/poppins"
-                            android:text="Upload Image"
+                            android:text="@string/upload_image"
                             android:textColor="@color/black"
                             android:textSize="15sp"
                             android:textStyle="bold"
@@ -384,7 +384,7 @@
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:fontFamily="@font/poppins"
-                                        android:text="Active Status"
+                                        android:text="@string/active_status"
                                         android:textColor="@color/black"
                                         android:textSize="14sp"
                                         android:textStyle="bold" />
@@ -394,7 +394,7 @@
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:fontFamily="@font/poppins"
-                                        android:text="Enable this supplier to accept deliveries"
+                                        android:text="@string/enable_this_supplier_to_accept_deliverie"
                                         android:textColor="@color/black"
                                         android:textSize="12sp" />
                                 </LinearLayout>
@@ -459,7 +459,7 @@
                                 android:layout_weight="1"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="Account Setting"
+                                android:text="@string/account_setting"
                                 android:textColor="@color/black"
                                 android:textSize="16sp"
                                 android:textStyle="bold"
@@ -473,14 +473,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/poppins"
-                            android:text="Username"
+                            android:text="@string/username"
                             android:textColor="@color/black"
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
                         <EditText
                             android:id="@+id/etUserName"
-                            android:hint="Enter Username"
+                            android:hint="@string/enter_username"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:background="@drawable/edit_text_bg_black"
@@ -510,14 +510,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/poppins"
-                            android:text="Email"
+                            android:text="@string/signup_e1"
                             android:textColor="@color/black"
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
                         <EditText
                             android:id="@+id/etEmail"
-                            android:hint="Enter Email"
+                            android:hint="@string/enter_email"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:background="@drawable/edit_text_bg_black"
@@ -586,7 +586,7 @@
                     android:id="@+id/btnDeleteShops"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
-                    android:text="Delete Rider"
+                    android:text="@string/delete_rider"
                     android:textAllCaps="false"
                     android:textSize="16sp"
                     android:layout_marginTop="20dp"
@@ -619,7 +619,7 @@
                         android:id="@+id/btnCancel"
                         android:layout_width="0dp"
                         android:layout_height="48dp"
-                        android:text="Cancel"
+                        android:text="@string/cancel"
                         android:layout_weight="1"
                         android:textAllCaps="false"
                         android:textSize="16sp"
@@ -637,7 +637,7 @@
                         android:layout_width="0dp"
                         android:layout_height="48dp"
                         android:layout_weight="1"
-                        android:text="Save Supplier"
+                        android:text="@string/save_supplier"
                         android:textAllCaps="false"
                         android:textSize="16sp"
                         android:textStyle="bold"

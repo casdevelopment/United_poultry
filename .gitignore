@@ -13,6 +13,7 @@
 .externalNativeBuild
 .cxx
 local.properties
+/.idea
 /.idea/AndroidProjectSystem.xml
 /.idea/appInsightsSettings.xml
 /.idea/deploymentTargetSelector.xml
@@ -26,3 +27,5 @@ local.properties
 /.idea/vcs.xml
 config.bat
 node_modules
+/United Poutry Updated New.docx
+/~$ited Poutry Updated New.docx

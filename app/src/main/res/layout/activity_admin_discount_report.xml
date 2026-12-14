@@ -50,7 +50,7 @@
                     android:layout_marginLeft="35dp"
                     android:layout_weight="1"
                     android:fontFamily="@font/poppins"
-                    android:text="Discounts"
+                    android:text="@string/discounts"
                     android:textColor="@color/white"
                     android:textSize="24sp"
                     android:textStyle="bold" />
@@ -97,7 +97,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Today"
+                        android:text="@string/today"
                         android:paddingVertical="8dp"
                         android:layout_marginEnd="6dp"
                         android:textStyle="bold"
@@ -110,7 +110,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Week"
+                        android:text="@string/week"
                         android:paddingVertical="8dp"
                         android:layout_marginEnd="6dp"
                         android:textStyle="bold"
@@ -123,7 +123,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Month"
+                        android:text="@string/month"
                         android:paddingVertical="8dp"
                         android:textStyle="bold"
                         android:textColor="@color/black60"
@@ -158,7 +158,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="Total Discounts Given"
+                                android:text="@string/total_discounts_given"
                                 android:textColor="@color/black"
                                 android:textSize="12sp" />
 
@@ -166,7 +166,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="Rs. 45,000"
+                                android:text="@string/rs_45_000"
                                 android:textColor="@color/black"
                                 android:textStyle="bold"
                                 android:textSize="14sp" />
@@ -206,7 +206,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="Rs.1720,000"
+                                android:text="@string/rs_1720_000"
                                 android:textColor="@color/primary"
                                 android:textSize="18sp"
                                 android:textStyle="bold"
@@ -216,7 +216,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="Gross Sales"
+                                android:text="@string/gross_sales"
                                 android:textColor="@color/black75"
                                 android:textSize="12sp"
                                 android:textStyle="bold"
@@ -250,7 +250,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="Rs.46000"
+                                android:text="@string/rs_46000"
                                 android:textColor="@color/sub_primary"
                                 android:textSize="18sp"
                                 android:textStyle="bold"
@@ -260,7 +260,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="Discount\n(less than 5)"
+                                android:text="@string/discount_less_than_5"
                                 android:textColor="@color/black75"
                                 android:textSize="12sp"
                                 android:textStyle="bold"
@@ -295,7 +295,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="27%"
+                                android:text="@string/txt_27"
                                 android:textColor="@color/purple"
                                 android:textSize="18sp"
                                 android:textStyle="bold"
@@ -305,7 +305,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="Avg Rate"
+                                android:text="@string/avg_rate"
                                 android:textColor="@color/black75"
                                 android:textSize="12sp"
                                 android:textStyle="bold"
@@ -331,7 +331,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins"
-                        android:text="By Rider"
+                        android:text="@string/by_rider"
                         android:textColor="@color/black"
                         android:layout_marginTop="20dp"
                         android:textSize="17sp"
@@ -362,7 +362,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="RIDER"
+                                android:text="@string/rider"
                                 android:textColor="@color/black60"
                                 android:textStyle="bold" />
 
@@ -370,7 +370,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="SALES"
+                                android:text="@string/sales"
                                 android:textColor="@color/black60"
                                 android:textStyle="bold"
                                 android:gravity="center"/>
@@ -379,7 +379,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="DISCOUNTS%"
+                                android:text="@string/discounts_2"
                                 android:textColor="@color/black60"
                                 android:textStyle="bold"
                                 android:gravity="center"/>
@@ -398,7 +398,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Ahmed Hassan"
+                                android:text="@string/ahmed_hassan"
                                 android:textColor="@color/black"
                                 android:textStyle="bold"
                                 />
@@ -407,7 +407,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="385000"
+                                android:text="@string/txt_385000"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
 
@@ -415,14 +415,14 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="12000"
+                                android:text="@string/txt_12000"
                                 android:textColor="@color/primary"
                                 android:gravity="center"/>
                             <TextView
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Less than 3"
+                                android:text="@string/less_than_3"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
                         </LinearLayout>
@@ -444,7 +444,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Imran Hussain"
+                                android:text="@string/imran_hussain"
                                 android:textColor="@color/black"
                                 android:textStyle="bold"
                                 />
@@ -453,7 +453,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="295000"
+                                android:text="@string/txt_295000"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
 
@@ -461,14 +461,14 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="9000"
+                                android:text="@string/txt_9000"
                                 android:textColor="@color/primary"
                                 android:gravity="center"/>
                             <TextView
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Less than 3.5"
+                                android:text="@string/less_than_3_5"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
                         </LinearLayout>
@@ -490,7 +490,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Usman Khan"
+                                android:text="@string/usman_khan"
                                 android:textColor="@color/black"
                                 android:textStyle="bold"
                                 />
@@ -499,7 +499,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="268000"
+                                android:text="@string/txt_268000"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
 
@@ -507,14 +507,14 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="5000"
+                                android:text="@string/txt_5000"
                                 android:textColor="@color/primary"
                                 android:gravity="center"/>
                             <TextView
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Less than 2"
+                                android:text="@string/less_than_2"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
                         </LinearLayout>
@@ -536,7 +536,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Ali Khan"
+                                android:text="@string/ali_khan"
                                 android:textColor="@color/black"
                                 android:textStyle="bold"
                                 />
@@ -545,7 +545,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="198000"
+                                android:text="@string/txt_198000"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
 
@@ -553,14 +553,14 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="5500"
+                                android:text="@string/txt_5500"
                                 android:textColor="@color/primary"
                                 android:gravity="center"/>
                             <TextView
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Less than 2.5"
+                                android:text="@string/less_than_2_5"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
                         </LinearLayout>
@@ -572,7 +572,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins"
-                    android:text="Top Discount Shops"
+                    android:text="@string/top_discount_shops"
                     android:textColor="@color/black"
                     android:textSize="17sp"
                     android:textStyle="bold"
@@ -602,7 +602,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="SHOP"
+                                android:text="@string/shop"
                                 android:textColor="@color/black60"
                                 android:textStyle="bold" />
 
@@ -610,7 +610,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="DISCOUNT"
+                                android:text="@string/discount"
                                 android:textColor="@color/black60"
                                 android:textStyle="bold"
                                 android:gravity="center"/>
@@ -619,7 +619,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="RATE"
+                                android:text="@string/rate"
                                 android:textColor="@color/black60"
                                 android:textStyle="bold"
                                 android:gravity="center"/>
@@ -638,7 +638,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Carrefour Express"
+                                android:text="@string/carrefour_express"
                                 android:textColor="@color/black"
                                 android:textStyle="bold"
                                 />
@@ -647,7 +647,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Rs. 8500"
+                                android:text="@string/rs_8500"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
 
@@ -656,7 +656,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Less than 6"
+                                android:text="@string/less_than_6"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
                         </LinearLayout>
@@ -678,7 +678,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Metro Cash"
+                                android:text="@string/metro_cash"
                                 android:textColor="@color/black"
                                 android:textStyle="bold"
                                 />
@@ -687,7 +687,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Rs. 6300"
+                                android:text="@string/rs_6300"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
 
@@ -696,7 +696,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Less than 5"
+                                android:text="@string/less_than_5"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
                         </LinearLayout>
@@ -718,7 +718,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Al-Fatah Main"
+                                android:text="@string/al_fatah_main"
                                 android:textColor="@color/black"
                                 android:textStyle="bold"
                                 />
@@ -727,7 +727,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Rs. 4800"
+                                android:text="@string/rs_4800"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
 
@@ -736,7 +736,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Less than 3"
+                                android:text="@string/less_than_3"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
                         </LinearLayout>
@@ -758,7 +758,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Jalal Sons"
+                                android:text="@string/jalal_sons"
                                 android:textColor="@color/black"
                                 android:textStyle="bold"
                                 />
@@ -767,7 +767,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Rs. 83500"
+                                android:text="@string/rs_83500"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
 
@@ -775,7 +775,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Less than 3"
+                                android:text="@string/less_than_3"
                                 android:textColor="@android:color/black"
                                 android:gravity="center"/>
                         </LinearLayout>
@@ -787,7 +787,7 @@
                     android:id="@+id/btnViewShops"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
-                    android:text="Export Report"
+                    android:text="@string/export_report"
                     android:textAllCaps="false"
                     android:textSize="16sp"
                     android:layout_marginTop="40dp"
