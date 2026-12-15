@@ -1,7 +1,7 @@
 <resources>
-    <string name="app_name">United Poultry</string>
+    <string name="app_name" translatable="false">United Poultry</string>
 
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="hello_blank_fragment" translatable="false">Hello blank fragment</string>
     <string name="login_title">Login</string>
     <string name="login_e1">Email or User Name</string>
     <string name="login_e2">Password</string>
@@ -722,4 +722,15 @@
     <string name="toggle_to_start_receiving_work">Toggle to start receiving work</string>
     <string name="purchase">Purchase</string>
     <string name="collect">Collect</string>
+    
+    <!-- Language selection -->
+    <string name="language">Language</string>
+    <string name="choose_app_language">Choose app language</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_urdu" translatable="false">اردو</string>
+    
+    <!-- Report errors -->
+    <string name="report_failed">The report could not be generated. Please try again.</string>
+    <string name="report_failed_connection">Could not reach the server. Check your internet connection and try again.</string>
+    <string name="report_cannot_open">The report is ready, but no app was found to open it. Please install a PDF viewer.</string>
 </resources>

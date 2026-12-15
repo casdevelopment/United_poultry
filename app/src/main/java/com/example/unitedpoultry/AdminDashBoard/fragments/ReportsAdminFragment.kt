@@ -10,7 +10,6 @@ import com.example.unitedpoultry.AdminSettingModule.AdminRateHistoryActivity
 import android.app.DatePickerDialog
 import android.content.Context
 import android.net.Uri
-import android.util.Log
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import com.example.unitedpoultry.AdminDashBoard.viewmodel.ReportViewModel
@@ -23,6 +22,12 @@ import java.util.Locale
 
 import com.example.unitedpoultry.databinding.FragmentReportsAdminBinding
 import com.example.unitedpoultry.network.Status
+import com.example.unitedpoultry.network.NetworkStates
+import com.example.unitedpoultry.network.retrofit.APIError
+import com.example.unitedpoultry.network.retrofit.BaseResponse
+import com.example.unitedpoultry.AdminDashBoard.model.ReportData
+import com.google.gson.Gson
+import retrofit2.Response
 import com.example.unitedpoultry.util.AppUtil
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import kotlin.getValue
@@ -183,89 +188,64 @@ class ReportsAdminFragment : Fragment() {
     }
 
     fun callInventoryReportApi(fromDate: String, toDate: String) {
-        viewModel.getInventoryReport(fromDate, toDate).observe(viewLifecycleOwner) { response ->
-            when (response.status) {
-
-                Status.SUCCESS -> {
-                    AppUtil.stopLoader()
-                    val res = response.data
-                    if (res != null && res.isSuccessful) {
-                        if (res.body()?.data?.pdf_url != null) {
-                            goToLink(res.body()?.data?.pdf_url!!)
-                        }
-                    }
-                }
-
-                Status.ERROR -> AppUtil.stopLoader()
-                Status.LOADING -> AppUtil.startLoader(requireActivity())
-            }
-
-
-        }
+        viewModel.getInventoryReport(fromDate, toDate).observe(viewLifecycleOwner, ::handleReportResponse)
     }
 
     fun callShopReportApi(fromDate: String, toDate: String) {
-        viewModel.getShopWiseReport(fromDate, toDate).observe(viewLifecycleOwner) { response ->
-            when (response.status) {
-
-                Status.SUCCESS -> {
-                    AppUtil.stopLoader()
-                    val res = response.data
-                    if (res != null && res.isSuccessful) {
-                        if (res.body()?.data?.pdf_url != null) {
-                            goToLink(res.body()?.data?.pdf_url!!)
-                        }
-                    }
-                }
-
-                Status.ERROR -> AppUtil.stopLoader()
-                Status.LOADING -> AppUtil.startLoader(requireActivity())
-            }
-
-
-        }
-
+        viewModel.getShopWiseReport(fromDate, toDate).observe(viewLifecycleOwner, ::handleReportResponse)
     }
 
     fun callSaleReportApi(fromDate: String, toDate: String) {
-        viewModel.getSalesReport(fromDate, toDate).observe(viewLifecycleOwner) { response ->
-            when (response.status) {
+        viewModel.getSalesReport(fromDate, toDate).observe(viewLifecycleOwner, ::handleReportResponse)
+    }
 
-                Status.SUCCESS -> {
-                    AppUtil.stopLoader()
-                    val res = response.data
-                    Log.v("SALE_REPORT", "Response: $res")
-                    if (res != null && res.isSuccessful) {
-                        Log.v("SALE_REPORT", "res.body(): "+ res.body()?.data)
-                        if (res.body()?.data?.pdf_url != null) {
-                            Log.v("SALE_REPORT", "res.body(): "+res.body())
-                            Log.v("SALE_REPORT", "res.body()?.data?.data?.pdf_url: "+res.body()?.data?.pdf_url)
-                            goToLink(res.body()?.data?.pdf_url!!)
-                        }else{
-                            Log.v("SALE_REPORT", "res.body(): "+ res?.body())
-                        }
-                    }else{
-                        Log.v("SALE_REPORT", "SALE_REPORT else: ")
-                    }
-                }
+    private fun handleReportResponse(response: NetworkStates<Response<BaseResponse<ReportData>>>) {
+        when (response.status) {
+            Status.LOADING -> AppUtil.startLoader(requireActivity())
 
-                Status.ERROR -> AppUtil.stopLoader()
-                Status.LOADING -> AppUtil.startLoader(requireActivity())
+            // No connection, timeout, or a response that could not be read
+            Status.ERROR -> {
+                AppUtil.stopLoader()
+                showReportError(getString(R.string.report_failed_connection))
             }
 
-
+            Status.SUCCESS -> {
+                AppUtil.stopLoader()
+                val res = response.data ?: return showReportError(getString(R.string.report_failed))
+                val pdfUrl = res.body()?.data?.pdf_url
+                when {
+                    // 401 is handled by the network layer (session expired -> login screen)
+                    res.code() == 401 -> Unit
+                    !res.isSuccessful -> showReportError(serverErrorMessage(res))
+                    pdfUrl.isNullOrBlank() -> showReportError(
+                        res.body()?.message?.takeIf { it.isNotBlank() } ?: getString(R.string.report_failed)
+                    )
+                    else -> goToLink(pdfUrl)
+                }
+            }
         }
+    }
+
+    /** The server's "message" from an error response, or a generic message if there is none. */
+    private fun serverErrorMessage(res: Response<*>): String {
+        val message = try {
+            res.errorBody()?.charStream()?.use { Gson().fromJson(it, APIError::class.java)?.message }
+        } catch (e: Exception) {
+            null
+        }
+        return message?.takeIf { it.isNotBlank() } ?: getString(R.string.report_failed)
+    }
+
+    private fun showReportError(message: String) {
+        if (!isAdded) return
+        Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
     }
 
     fun goToLink(link: String) {
         try {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link)))
         } catch (ex: Exception) {
-            Toast.makeText(
-                requireContext(),
-                "Url $link is invalid or no application found for this url to open",
-                Toast.LENGTH_SHORT
-            ).show()
+            showReportError(getString(R.string.report_cannot_open))
         }
     }
 }

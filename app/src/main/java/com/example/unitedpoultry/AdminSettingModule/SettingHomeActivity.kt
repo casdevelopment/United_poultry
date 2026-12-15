@@ -1,5 +1,6 @@
 package com.example.unitedpoultry.AdminSettingModule
 
+import com.example.unitedpoultry.util.LanguageHelper
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
@@ -132,6 +133,11 @@ class SettingHomeActivity : BaseActivity() {
 //            intent.putExtra("INITIALS", getInitials(userData?.name))
             startActivity(intent)
 
+        }
+
+        binding.tvCurrentLanguage.text = LanguageHelper.currentLanguageName(this)
+        binding.languageCard.setOnClickListener {
+            LanguageHelper.showLanguageDialog(this)
         }
 
 //        binding.rateManagement.setOnClickListener {

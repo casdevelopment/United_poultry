@@ -1,5 +1,6 @@
 package com.example.unitedpoultry.RiderDashBoard.fragments
 
+import com.example.unitedpoultry.util.LanguageHelper
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -141,6 +142,10 @@ class ProfileFragment : Fragment() {
         binding.changePasswordCard.setOnClickListener {
             val intent = Intent(requireContext(), ChangePasswordActivity::class.java)
             startActivity(intent)
+        }
+
+        binding.appSettingsCard.setOnClickListener {
+            LanguageHelper.showLanguageDialog(requireContext())
         }
 
         binding.assignedAreas.setOnClickListener {
