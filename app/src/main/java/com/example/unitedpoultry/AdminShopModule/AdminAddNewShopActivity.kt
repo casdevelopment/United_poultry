@@ -17,6 +17,7 @@ import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
 import com.example.unitedpoultry.AdminShopModule.viewmodel.AddShopViewModel
 import com.example.unitedpoultry.BaseActivity
+import com.example.unitedpoultry.R
 import com.example.unitedpoultry.databinding.ActivityAdminAddNewShopBinding
 import com.example.unitedpoultry.util.AppUtil
 import com.google.gson.Gson
@@ -217,6 +218,14 @@ class AdminAddNewShopActivity : BaseActivity() {
 //        }
 //
 
+        val serialText = binding.etSerialNumber.text.toString().trim()
+        binding.etSerialNumberError.visibility = View.GONE
+        if (serialText.isNotEmpty() && (serialText.toIntOrNull() ?: 0) < 1) {
+            binding.etSerialNumberError.visibility = View.VISIBLE
+            binding.etSerialNumberError.text = getString(R.string.invalid_serial_number)
+            valid = false
+        }
+
         val discountText = binding.etDiscount.text.toString().trim()
 
         if (discountText.isNotEmpty() && !discountText.matches(Regex("^\\d+(\\.\\d+)?$"))) {
@@ -260,6 +269,10 @@ class AdminAddNewShopActivity : BaseActivity() {
 
         val active = isActive.toRequestBody()
 
+        // Optional: left out of the request when empty
+        val serialNumber = binding.etSerialNumber.text.toString().trim().takeIf { it.isNotEmpty() }?.toRequestBody()
+
+
 //        val imagePart = selectedImageFile?.let {
 //            MultipartBody.Part.createFormData("image", it.name, it.asRequestBody("image/*".toMediaTypeOrNull()))
 //        } ?: run {
@@ -276,7 +289,7 @@ class AdminAddNewShopActivity : BaseActivity() {
         }
 
         AppUtil.startLoader(this)
-        viewModel.addShop(name, contactPerson, phoneNumber, areaId, address, discount, active, imagePart,previousBalance)
+        viewModel.addShop(name, contactPerson, phoneNumber, areaId, address, discount, active, imagePart,previousBalance, serialNumber)
             .observe(this) { apiResponse ->
                 AppUtil.stopLoader()
                 when (apiResponse.status) {

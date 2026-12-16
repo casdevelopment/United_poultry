@@ -17,6 +17,7 @@ import com.bumptech.glide.Glide
 import com.example.unitedpoultry.AdminShopModule.viewmodel.DeleteShopViewModel
 import com.example.unitedpoultry.AdminShopModule.viewmodel.UpdateShopViewModel
 import com.example.unitedpoultry.BaseActivity
+import com.example.unitedpoultry.R
 import com.example.unitedpoultry.databinding.ActivityAdminEditShopBinding
 import com.example.unitedpoultry.network.retrofit.BaseResponse
 import com.example.unitedpoultry.util.AppConstants
@@ -77,6 +78,7 @@ class AdminEditShopActivity : BaseActivity() {
         binding.etAddress.setText(intent.getStringExtra("SHOP_ADDRESS"))
         binding.etDiscount.setText(intent.getStringExtra("DISCOUNT"))
         binding.etPreviousBalance.setText(intent.getStringExtra("PreviousBalance"))
+        intent.getIntExtra("SERIAL_NUMBER", 0).takeIf { it > 0 }?.let { binding.etSerialNumber.setText(it.toString()) }
 
         val areaId = intent.getIntExtra("AREA_ID", 0)
         binding.etArea.setText(areaId.toString())
@@ -248,6 +250,14 @@ class AdminEditShopActivity : BaseActivity() {
 //
 
 
+        val serialText = binding.etSerialNumber.text.toString().trim()
+        binding.etSerialNumberError.visibility = View.GONE
+        if (serialText.isNotEmpty() && (serialText.toIntOrNull() ?: 0) < 1) {
+            binding.etSerialNumberError.visibility = View.VISIBLE
+            binding.etSerialNumberError.text = getString(R.string.invalid_serial_number)
+            valid = false
+        }
+
         val discountText = binding.etDiscount.text.toString().trim()
 
         if (discountText.isNotEmpty() && !discountText.matches(Regex("^\\d+(\\.\\d+)?$"))) {
@@ -276,6 +286,10 @@ class AdminEditShopActivity : BaseActivity() {
 
         val discount = discountValue.toRequestBody()
         val active = isActive.toRequestBody()
+
+        // Optional: left out of the request when empty, so the server keeps the shop's current serial number
+        val serialNumber = binding.etSerialNumber.text.toString().trim().takeIf { it.isNotEmpty() }?.toRequestBody()
+
 
         val imagePart = selectedImageFile?.let {
             MultipartBody.Part.createFormData(
@@ -310,7 +324,7 @@ class AdminEditShopActivity : BaseActivity() {
 
         AppUtil.startLoader(this)
         viewModel.updateShop(
-            shopId, name, contact, phone, address, discount, active, imagePart,method,previousBalance).observe(this) { apiResponse ->
+            shopId, name, contact, phone, address, discount, active, imagePart,method,previousBalance, serialNumber).observe(this) { apiResponse ->
                 AppUtil.stopLoader()
                 when (apiResponse.status) {
                     com.example.unitedpoultry.network.Status.SUCCESS -> {

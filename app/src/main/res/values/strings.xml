@@ -733,4 +733,34 @@
     <string name="report_failed">The report could not be generated. Please try again.</string>
     <string name="report_failed_connection">Could not reach the server. Check your internet connection and try again.</string>
     <string name="report_cannot_open">The report is ready, but no app was found to open it. Please install a PDF viewer.</string>
+    <string name="shop_serial_name">#%1$d %2$s</string>
+    <string name="serial_number">Serial Number</string>
+    <string name="enter_serial_number">Optional, e.g. 7</string>
+    <string name="invalid_serial_number">Serial number must be 1 or more</string>
+    <string name="dozen_rate_hint">Rate per dozen, e.g. 250</string>
+    <string name="invalid_dozen_rate">Enter a valid dozen rate</string>
+    <string name="update_dozen_rate">Update Dozen Rate</string>
+    <string name="dozen_rate_note">Shown on sale and collection slips</string>
+    <string name="all_suppliers">All suppliers</string>
+    <string name="select_supplier">Select supplier</string>
+    <string name="suppliers_load_failed">Could not load the supplier list. Please try again.</string>
+    <string name="dash" translatable="false">-</string>
+    <string name="total_sales">Total Sales</string>
+    <string name="total_cash">Total Cash</string>
+    <string name="physical_cash">Physical Cash</string>
+    <string name="cash_difference">Difference</string>
+    <string name="remaining_eggs">Remaining Eggs</string>
+    <string name="udhar_wasul">Udhar Wasul</string>
+    <string name="todays_cash">Today\'s Cash</string>
+    <string name="enter_physical_cash">Enter Physical Cash</string>
+    <string name="cash_sales">Cash Sales</string>
+    <string name="day_expense">Expense</string>
+    <string name="physical_cash_hint">Cash in hand, e.g. 5000</string>
+    <string name="physical_cash_title">Day-End Physical Cash</string>
+    <string name="invalid_physical_cash">Enter a valid amount (0 or more)</string>
+    <string name="physical_cash_load_failed">Could not load today\'s cash. Please try again.</string>
+    <string name="physical_cash_save_failed">Could not save physical cash. Please try again.</string>
+    <string name="my_reports">My Reports</string>
+    <string name="my_reports_subtitle">Sales, shop-wise and inventory PDFs</string>
+    <string name="select_report">Select report</string>
 </resources>

@@ -19,6 +19,8 @@ import com.example.unitedpoultry.network.retrofit.BaseResponse
 import com.example.unitedpoultry.util.AppConstants
 import com.example.unitedpoultry.util.AppUtil
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import com.example.unitedpoultry.util.formatQty
+import com.example.unitedpoultry.util.splitTrays
 
 class SaleHistoryActivity : BaseActivity() {
 
@@ -198,7 +200,7 @@ class SaleHistoryActivity : BaseActivity() {
                                 }
 
                                 val liquid = data.damage_eggs.liquid.kg
-                                binding.tvLiquid.text = "$liquid kgs"
+                                binding.tvLiquid.text = "${liquid.formatQty()} kgs"
 
                                 val imageUrl = data.payment_record_url
                                 if (!imageUrl.isNullOrEmpty()) {
@@ -250,8 +252,8 @@ class SaleHistoryActivity : BaseActivity() {
     private fun <T> convertItemsToPettiAndTrays(
         items: List<T>,
         getProductName: (T) -> String,
-        getQty: (T) -> Int,
-        createItem: (name: String, qty: Int, original: T) -> T
+        getQty: (T) -> Double,
+        createItem: (name: String, qty: Double, original: T) -> T
     ): List<T> {
         val result = mutableListOf<T>()
         var pettiCount = 0
@@ -263,8 +265,8 @@ class SaleHistoryActivity : BaseActivity() {
             if (count <= 0) continue
 
             if (name.contains("tray", ignoreCase = true)) {
-                pettiCount += count / 12
-                val remainingTrays = count % 12
+                val (pettis, remainingTrays) = splitTrays(count)
+                pettiCount += pettis
 
                 if (remainingTrays > 0) {
                     result.add(createItem(name, remainingTrays, item))
@@ -276,7 +278,7 @@ class SaleHistoryActivity : BaseActivity() {
 
         if (pettiCount > 0) {
             val firstItem = items.first()
-            val pettiItem = createItem("Petti", pettiCount, firstItem)
+            val pettiItem = createItem("Petti", pettiCount.toDouble(), firstItem)
             result.add(0, pettiItem)
         }
 
@@ -295,8 +297,7 @@ class SaleHistoryActivity : BaseActivity() {
                 // Parse single tray price safely
                 val rawPrice = item.price.toDoubleOrNull() ?: 0.0
 
-                val pettiCount = count / 12
-                val remainingTrays = count % 12
+                val (pettiCount, remainingTrays) = splitTrays(count)
 
                 // Calculate unit price for 1 Petti (12 Trays)
                 val pettiUnitPrice = rawPrice * 12.0
@@ -305,7 +306,7 @@ class SaleHistoryActivity : BaseActivity() {
                 if (pettiCount > 0) {
                     val pettiItem = item.copy(
                         product_name = "Petti",
-                        qty = pettiCount,
+                        qty = pettiCount.toDouble(),
                         price = formatPrice(pettiUnitPrice)
                     )
                     result.add(pettiItem)

@@ -1,5 +1,7 @@
 package com.example.unitedpoultry.network.repo
 
+import com.example.unitedpoultry.rider_home.model.PhysicalCashRequest
+
 
 import com.example.unitedpoultry.AdminArea.model.AddAreaRequestModel
 import com.example.unitedpoultry.AdminArea.model.AreaDataResponseModel
@@ -84,9 +86,10 @@ class Repository(private val api: ApiInterface) {
         discount: RequestBody? = null,
         isActive: RequestBody? = null,
         image: MultipartBody.Part? = null,
-        previousBalance: RequestBody? = null
+        previousBalance: RequestBody? = null,
+        serialNumber: RequestBody? = null
     ): Response<BaseResponse<Any>> {
-        return api.addShop(name, contactPerson, phoneNumber, areaId, address, discount, isActive, image,previousBalance)
+        return api.addShop(name, contactPerson, phoneNumber, areaId, address, discount, isActive, image,previousBalance, serialNumber)
     }
 
 
@@ -108,10 +111,11 @@ class Repository(private val api: ApiInterface) {
         image: MultipartBody.Part? = null,
         method: RequestBody,
         previousBalance: RequestBody? = null,
+        serialNumber: RequestBody? = null,
     ): Response<BaseResponse<Any>> {
         return api.updateShop(
             shopId, name, contactPerson, phoneNumber,
-            address, discount, isActive, image ,method,previousBalance
+            address, discount, isActive, image ,method,previousBalance, serialNumber
         )
     }
 
@@ -397,18 +401,28 @@ class Repository(private val api: ApiInterface) {
     suspend fun getExpenses() = api.getExpenses()
 
 
-    suspend fun getInventoryReport(fromDate: String,toDate: String): Response<BaseResponse<ReportData>> {
-        return api.getInventoryReport(fromDate,toDate,"pdf")
+    suspend fun getSellerReport(type: String, fromDate: String, toDate: String): Response<BaseResponse<ReportData>> {
+        return api.getSellerReport(type, fromDate, toDate, "pdf")
     }
 
-    suspend fun getSalesReport(fromDate: String,toDate: String): Response<BaseResponse<ReportData>> {
-        return api.getSalesReport(fromDate,toDate,"pdf")
+    suspend fun getInventoryReport(fromDate: String,toDate: String, sellerId: Int? = null): Response<BaseResponse<ReportData>> {
+        return api.getInventoryReport(fromDate,toDate,"pdf", sellerId)
     }
 
-    suspend fun getShopWiseReport(fromDate: String,toDate: String): Response<BaseResponse<ReportData>> {
-        return api.getShopWiseReport(fromDate,toDate,"pdf")
+    suspend fun getSalesReport(fromDate: String,toDate: String, sellerId: Int? = null): Response<BaseResponse<ReportData>> {
+        return api.getSalesReport(fromDate,toDate,"pdf", sellerId)
     }
 
+    suspend fun getShopWiseReport(fromDate: String,toDate: String, sellerId: Int? = null): Response<BaseResponse<ReportData>> {
+        return api.getShopWiseReport(fromDate,toDate,"pdf", sellerId)
+    }
+
+
+    suspend fun getSellerRates() = api.getSellerRates()
+
+    suspend fun getPhysicalCash() = api.getPhysicalCash()
+
+    suspend fun savePhysicalCash(request: PhysicalCashRequest) = api.savePhysicalCash(request)
 
 }
 

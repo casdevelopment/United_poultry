@@ -385,6 +385,75 @@
 
             </LinearLayout>
 
+            <!-- Dozen rate: saved on its own, separate from today's product rates -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/dozenRateCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="6dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:layout_marginTop="30dp"
+                android:layout_marginBottom="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins"
+                        android:text="@string/dozen_rate"
+                        android:textColor="@color/black"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="5dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins"
+                        android:text="@string/dozen_rate_note"
+                        android:textColor="@color/black60"
+                        android:textSize="12sp"
+                        android:layout_marginTop="2dp"/>
+
+                    <EditText
+                        android:id="@+id/etDozenRate"
+                        android:hint="@string/dozen_rate_hint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/edit_text_bg_black"
+                        android:textColor="@color/black60"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="10dp"
+                        android:inputType="numberDecimal"
+                        android:singleLine="true"
+                        android:imeOptions="actionDone"
+                        />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSaveDozenRate"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="@string/update_dozen_rate"
+                        android:textAllCaps="false"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/white"
+                        android:background="@drawable/btn_continue_bg"
+                        app:backgroundTint="@null"
+                        android:layout_marginTop="5dp"
+                        />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
         </LinearLayout>
 
             </LinearLayout>

@@ -105,6 +105,12 @@ class CollectionHistoryActivity : BaseActivity() {
 
                                 binding.tvPaymentType.text = data.payment_type
 
+                                // Daily dozen rate set by the admin; hidden when the server doesn't send one
+                                data.dozen_rate?.takeIf { it.isNotBlank() }?.let {
+                                    binding.tvDozenRate.text = it
+                                    binding.dozenRateLayout.visibility = View.VISIBLE
+                                }
+
                                 binding.tvDate.text = formatDateTime(data.collected_at)
 
                                 binding.tvRemainingBalance.text = "Rs ${data.remaining_balance}"

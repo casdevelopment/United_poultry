@@ -92,6 +92,7 @@ class AdminShopDetailsActivity : BaseActivity() {
             intent.putExtra("AREA_ID", shop.area_id)
             intent.putExtra("IMAGE", shop.image)
             intent.putExtra("PreviousBalance", shop.previous_balance)
+            shop.serial_number?.let { intent.putExtra("SERIAL_NUMBER", it) }
 
             editLauncher.launch(intent)
 

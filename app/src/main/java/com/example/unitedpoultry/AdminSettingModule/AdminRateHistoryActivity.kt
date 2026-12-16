@@ -10,6 +10,7 @@ import com.example.unitedpoultry.AdminSettingModule.DataModel.RatesData
 import com.example.unitedpoultry.AdminSettingModule.adapter.RateHistoryAdapter
 import com.example.unitedpoultry.AdminSettingModule.viewmodel.AdminSettingViewModel
 import com.example.unitedpoultry.BaseActivity
+import com.example.unitedpoultry.R
 import com.example.unitedpoultry.databinding.ActivityAdminRateHistoryBinding
 import com.example.unitedpoultry.network.Status.*
 import com.example.unitedpoultry.util.AppUtil
@@ -17,6 +18,7 @@ import com.example.unitedpoultry.util.showToast
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import kotlin.collections.mutableListOf
 import kotlin.getValue
+import java.util.Locale
 import androidx.core.widget.addTextChangedListener
 
 
@@ -86,7 +88,7 @@ class AdminRateHistoryActivity : BaseActivity() {
 
                                 for (ratesItem in historyListData) {
                                     val date = ratesItem.date
-                                    for (item in ratesItem.rates!!) {
+                                    for (item in ratesItem.rates.orEmpty()) {
                                         ratesList.add(
                                             RatesData(
                                                 id = item.id,
@@ -95,6 +97,19 @@ class AdminRateHistoryActivity : BaseActivity() {
                                                 packing = item.packing,
                                                 eggs_count = item.eggs_count,
                                                 price = item.price,
+                                                date = date
+                                            )
+                                        )
+                                    }
+                                    ratesItem.dozen_rate?.let { dozenRate ->
+                                        ratesList.add(
+                                            RatesData(
+                                                id = null,
+                                                product_id = null,
+                                                product_name = getString(R.string.dozen_rate),
+                                                packing = null,
+                                                eggs_count = 12,
+                                                price = String.format(Locale.ENGLISH, "%.2f", dozenRate),
                                                 date = date
                                             )
                                         )

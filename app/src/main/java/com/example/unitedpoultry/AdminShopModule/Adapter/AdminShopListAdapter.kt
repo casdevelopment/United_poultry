@@ -14,6 +14,7 @@ import com.bumptech.glide.Glide
 import com.example.unitedpoultry.AdminShopModule.AdminShopDetailsActivity
 
 import com.example.unitedpoultry.AdminShopModule.model.ShopModel
+import com.example.unitedpoultry.AdminShopModule.model.displayName
 import com.example.unitedpoultry.R
 import com.example.unitedpoultry.util.AppConstants
 
@@ -33,7 +34,7 @@ class AdminShopListAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = filteredList[position]
 
-        holder.tvName.text = item.name
+        holder.tvName.text = item.displayName(holder.itemView.context)
         holder.tvAddress.text = item.address
         holder.tvDiscount.text = "Rs ${item.discount_per_petti}"
         holder.statusText.text = if (item.is_active == true) "Active" else "Inactive"

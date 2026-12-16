@@ -41,7 +41,7 @@ data class RiderProductUI(
     val id: Int,
     val name: String,
     val price: Double,
-    val remainingQty: Int
+    val remainingQty: Double
 )
 
 

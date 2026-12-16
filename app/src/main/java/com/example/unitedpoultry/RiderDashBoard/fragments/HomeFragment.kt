@@ -41,6 +41,10 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.example.unitedpoultry.util.convertTraysToPettiAndTrays
+import com.example.unitedpoultry.util.formatQty
+import com.example.unitedpoultry.util.asRupees
+import com.example.unitedpoultry.rider_home.viewmodel.DailyPaymentStatsViewModel
 
 
 class HomeFragment : Fragment() {
@@ -50,6 +54,7 @@ class HomeFragment : Fragment() {
     private val ViewModel4: UserStatusViewModel by viewModel()
 
     private val riderViewModel: RiderDetailsViewModel by viewModel()
+    private val statsViewModel: DailyPaymentStatsViewModel by viewModel()
     private val sessionManager: SessionManager by inject()
 
 
@@ -175,6 +180,10 @@ class HomeFragment : Fragment() {
 
 
     private fun onclick(){
+
+        binding.btnPhysicalCash.setOnClickListener {
+            PhysicalCashDialog(this, statsViewModel) { loadCashStats() }.show()
+        }
 
         binding.addEggsLayout.setOnClickListener {
 
@@ -340,6 +349,7 @@ class HomeFragment : Fragment() {
         super.onResume()
        // loadDailyStats()
       //  loadDailyPaymentStats()
+        loadCashStats()
         loadProducts()
         refreshUserSession()
     }
@@ -459,6 +469,25 @@ class HomeFragment : Fragment() {
     }
 
 
+    /** Today's cash and remaining eggs (seller/dashboard/stats). Loads quietly; shows "-" for values the server doesn't send. */
+    private fun loadCashStats() {
+        statsViewModel.getDailyPaymentStats().observe(viewLifecycleOwner) { response ->
+            if (response.status != Status.SUCCESS) return@observe
+            val data = response.data?.body()?.data ?: return@observe
+
+            binding.tvTodayTotalCash.text = data.today_total_cash.asRupees()
+            binding.tvTodayPhysicalCash.text = data.today_physical_cash.asRupees()
+            binding.tvTodayCashDifference.text = data.today_cash_difference.asRupees()
+
+            // Remaining eggs can be negative when more was sold than picked; show that in red
+            val remaining = data.today_remaining_eggs
+            binding.tvRemainingEggs.text = remaining?.formatQty() ?: getString(R.string.dash)
+            binding.tvRemainingEggs.setTextColor(
+                ContextCompat.getColor(requireContext(), if ((remaining ?: 0.0) < 0) R.color.red else R.color.black)
+            )
+        }
+    }
+
     private fun toggleSection(
         recyclerView: View,
         emptyView: View,
@@ -478,7 +507,7 @@ class HomeFragment : Fragment() {
         val rawRemainingList = data.remaining.map { it.key to it.value }
         val rawSabutList = data.categories.sabut.map { it.key to it.value }
         val rawMelaList = data.categories.mela.map { it.key to it.value }
-        val rawTootaList = data.categories.mela.map { it.key to it.value }
+        val rawTootaList = data.categories.toota.map { it.key to it.value }
          products=data.products
 
         // Convert raw trays into Pettis + Remaining Trays for ALL lists
@@ -488,7 +517,7 @@ class HomeFragment : Fragment() {
         val melaList = convertTraysToPettiAndTrays(rawMelaList)
         val tootaList = convertTraysToPettiAndTrays(rawTootaList)
 
-        binding.tvLiquidQuantity.text = data.categories.liquid.kg.toString()
+        binding.tvLiquidQuantity.text = data.categories.liquid.kg.formatQty()
 
         totalPickedAdapter.submitList(totalPickedList)
         remainingAdapter.submitList(remainingList)
@@ -503,32 +532,6 @@ class HomeFragment : Fragment() {
         toggleSection(binding.rvToota, binding.emptyToota, tootaList.isNotEmpty())
     }
 
-    private fun convertTraysToPettiAndTrays(list: List<Pair<String, Int>>): List<Pair<String, Int>> {
-        val result = mutableListOf<Pair<String, Int>>()
-        var pettiCount = 0
-
-        for ((key, count) in list) {
-            if (count <= 0) continue // Skip 0 items
-
-            if (key.contains("tray", ignoreCase = true)) {
-                pettiCount += count / 12
-                val remainingTrays = count % 12
-
-                if (remainingTrays > 0) {
-                    result.add(key to remainingTrays)
-                }
-            } else {
-                result.add(key to count)
-            }
-        }
-
-        // Insert Petti at the top if any exist (1 Petti = 12 Trays)
-        if (pettiCount > 0) {
-            result.add(0, "Petti" to pettiCount)
-        }
-
-        return result
-    }
 
 
     private fun getTodayDate(): String {

@@ -51,12 +51,18 @@ data class Summary(
     val total_repaid: Double,
     val borrowed: Double,
     val total_expenses: Double,
-    val transactions_count: Int
+    val transactions_count: Int,
+    // New fields; null until the updated server is deployed
+    val total_sales: Double? = null,
+    val total_cash: Double? = null,
+    val udhar_wasul: Double? = null,
+    val physical_cash: Double? = null,
+    val cash_difference: Double? = null,
 )
 
 data class ProductStatus(
-    val expire: Map<String, Int>,
-    val `return`: Map<String, Int>,
+    val expire: Map<String, Double>,
+    val `return`: Map<String, Double>,
     val liquid: ProductLiquidDetail
 )
 

@@ -1,5 +1,8 @@
 package com.example.unitedpoultry.AdminShopModule.model
 
+import android.content.Context
+import com.example.unitedpoultry.R
+
 data class Area(
     val id: Int,
     val name: String,
@@ -28,7 +31,8 @@ data class ShopModel(
     val contact_person: String?,
     val phone_number: String?,
     val image: String?,
-    val is_active: Boolean?
+    val is_active: Boolean?,
+    val serial_number: Int? = null
 )
 
 
@@ -53,3 +57,6 @@ data class FilterCounts(
     val pending: Int
 )
 
+/** Shop name with its serial number in front ("#7 Ali Traders"); just the name when it has none. */
+fun ShopModel.displayName(context: Context): String =
+    serial_number?.let { context.getString(R.string.shop_serial_name, it, name) } ?: name

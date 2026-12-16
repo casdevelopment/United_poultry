@@ -15,6 +15,9 @@ import com.example.unitedpoultry.rider_home.model.PickedItem
 import com.example.unitedpoultry.rider_home.model.PickedTodayProduct
 import com.example.unitedpoultry.rider_home.viewmodel.EggPickupViewModel
 import com.example.unitedpoultry.util.AppUtil
+import com.example.unitedpoultry.util.TRAYS_PER_PETTI
+import com.example.unitedpoultry.util.splitTrays
+import com.example.unitedpoultry.util.toJsonNumber
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -28,7 +31,7 @@ class EggPickupActivity : BaseActivity() {
     private val productViewModel: GetProductViewModel by viewModel()
     private val eggPickupViewModel: EggPickupViewModel by viewModel()
 
-    private val quantityMap = mutableMapOf<Int, Int>()
+    private val quantityMap = mutableMapOf<Int, Double>()
     private lateinit var productList2: List<PickedTodayProduct>
     var productList: MutableList<PickedTodayProduct> = mutableListOf()
 
@@ -60,9 +63,9 @@ class EggPickupActivity : BaseActivity() {
             name = "Petti",
             eggs_count = 360,
             latest_price = 0.0,
-            picked_quantity = 0,
-            picked_qty = 0,
-            total_eggs_picked = 0
+            picked_quantity = 0.0,
+            picked_qty = 0.0,
+            total_eggs_picked = 0.0
         )
 
         productList.clear()
@@ -74,14 +77,14 @@ class EggPickupActivity : BaseActivity() {
         var pettiCount = 0
         for (item in productList) {
             if (item.name.contains("Tray", ignoreCase = true)) {
-                pettiCount += item.picked_quantity / 12
-                val remainingTrays = item.picked_quantity % 12
+                val (pettis, remainingTrays) = splitTrays(item.picked_quantity)
+                pettiCount += pettis
                 item.picked_quantity = remainingTrays
             }
         }
         for (item in productList) {
             if (item.name.contains("Petti", ignoreCase = true)) {
-                item.picked_quantity = pettiCount
+                item.picked_quantity = pettiCount.toDouble()
             }
         }
 
@@ -103,8 +106,8 @@ class EggPickupActivity : BaseActivity() {
         binding.btnSave.setOnClickListener {
             if (!validateInputs()) return@setOnClickListener
 
-            var pettiQty = 0
-            var trayQty = 0
+            var pettiQty = 0.0
+            var trayQty = 0.0
             var trayProductId: Int? = null
 
             val items = mutableListOf<PickedItem>()
@@ -128,18 +131,18 @@ class EggPickupActivity : BaseActivity() {
                         trayProductId = product.id
                     }
                     qty > 0 -> {
-                        items.add(PickedItem(product_id = product.id, quantity = qty))
+                        items.add(PickedItem(product_id = product.id, quantity = qty.toJsonNumber()))
                     }
                 }
             }
 
-            val totalTrays = (pettiQty * 12) + trayQty
+            val totalTrays = (pettiQty * TRAYS_PER_PETTI) + trayQty
 
             if (totalTrays > 0) {
                 val finalTrayId = trayProductId
                     ?: productList.find { it.name.contains("tray", ignoreCase = true) }?.id
                     ?: 2
-                items.add(PickedItem(product_id = finalTrayId, quantity = totalTrays))
+                items.add(PickedItem(product_id = finalTrayId, quantity = totalTrays.toJsonNumber()))
             }
 
             if (items.isEmpty()) {

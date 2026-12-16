@@ -13,6 +13,7 @@ import android.net.Uri
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import com.example.unitedpoultry.AdminDashBoard.viewmodel.ReportViewModel
+import com.example.unitedpoultry.AdminRiderModule.model.RiderModel
 import com.example.unitedpoultry.AdminRiderModule.viewmodel.RiderViewModel
 import com.example.unitedpoultry.R
 import com.google.android.material.button.MaterialButton
@@ -39,6 +40,9 @@ class ReportsAdminFragment : Fragment() {
 
     // private lateinit var shopAdapter: ShopVisitedAdapter
     private val viewModel: ReportViewModel by viewModel()
+
+    // Supplier list for the report filter, loaded the first time the picker opens
+    private var suppliers: List<RiderModel>? = null
 
 
     override fun onCreateView(
@@ -119,8 +123,19 @@ class ReportsAdminFragment : Fragment() {
         val btnToDate = dialogView.findViewById<MaterialButton>(R.id.btnToDate)
         val btnCancel = dialogView.findViewById<MaterialButton>(R.id.btnCancel)
         val btnShow = dialogView.findViewById<MaterialButton>(R.id.btnShow)
+        val btnSupplier = dialogView.findViewById<MaterialButton>(R.id.btnSupplier)
         var fromDate = ""
         var toDate = ""
+        var sellerId: Int? = null // null = all suppliers
+
+        btnSupplier.setOnClickListener {
+            withSuppliers { list ->
+                showSupplierPicker(context, list, sellerId) { picked ->
+                    sellerId = picked?.id
+                    btnSupplier.text = picked?.name ?: getString(R.string.all_suppliers)
+                }
+            }
+        }
 
         val calendar = Calendar.getInstance()
         val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
@@ -172,13 +187,13 @@ class ReportsAdminFragment : Fragment() {
 
             } else {
                 if (type == "Inventory") {
-                    callInventoryReportApi(fromDate, toDate)
+                    callInventoryReportApi(fromDate, toDate, sellerId)
                 }
                 if (type == "Shop") {
-                    callShopReportApi(fromDate, toDate)
+                    callShopReportApi(fromDate, toDate, sellerId)
                 }
                 if (type == "Sale") {
-                    callSaleReportApi(fromDate, toDate)
+                    callSaleReportApi(fromDate, toDate, sellerId)
                 }
                 dialog.dismiss()
             }
@@ -187,16 +202,57 @@ class ReportsAdminFragment : Fragment() {
         dialog.show()
     }
 
-    fun callInventoryReportApi(fromDate: String, toDate: String) {
-        viewModel.getInventoryReport(fromDate, toDate).observe(viewLifecycleOwner, ::handleReportResponse)
+    /** Runs [onReady] with the supplier list, loading it from the server the first time. */
+    private fun withSuppliers(onReady: (List<RiderModel>) -> Unit) {
+        suppliers?.let { return onReady(it) }
+
+        viewModel.getAllSuppliers().observe(viewLifecycleOwner) { response ->
+            when (response.status) {
+                Status.LOADING -> AppUtil.startLoader(requireActivity())
+                Status.SUCCESS -> {
+                    AppUtil.stopLoader()
+                    val list = response.data.orEmpty()
+                    suppliers = list
+                    onReady(list)
+                }
+                Status.ERROR -> {
+                    AppUtil.stopLoader()
+                    showReportError(getString(R.string.suppliers_load_failed))
+                }
+            }
+        }
     }
 
-    fun callShopReportApi(fromDate: String, toDate: String) {
-        viewModel.getShopWiseReport(fromDate, toDate).observe(viewLifecycleOwner, ::handleReportResponse)
+    /** Single-choice list: "All suppliers" first, then each supplier by name. Picks null for all. */
+    private fun showSupplierPicker(
+        context: Context,
+        list: List<RiderModel>,
+        selectedId: Int?,
+        onPicked: (RiderModel?) -> Unit
+    ) {
+        val names = listOf(getString(R.string.all_suppliers)) + list.map { it.name }
+        val checked = list.indexOfFirst { it.id == selectedId }.let { if (it < 0) 0 else it + 1 }
+
+        AlertDialog.Builder(context)
+            .setTitle(R.string.select_supplier)
+            .setSingleChoiceItems(names.toTypedArray(), checked) { dialog, which ->
+                onPicked(if (which == 0) null else list[which - 1])
+                dialog.dismiss()
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
-    fun callSaleReportApi(fromDate: String, toDate: String) {
-        viewModel.getSalesReport(fromDate, toDate).observe(viewLifecycleOwner, ::handleReportResponse)
+    fun callInventoryReportApi(fromDate: String, toDate: String, sellerId: Int? = null) {
+        viewModel.getInventoryReport(fromDate, toDate, sellerId).observe(viewLifecycleOwner, ::handleReportResponse)
+    }
+
+    fun callShopReportApi(fromDate: String, toDate: String, sellerId: Int? = null) {
+        viewModel.getShopWiseReport(fromDate, toDate, sellerId).observe(viewLifecycleOwner, ::handleReportResponse)
+    }
+
+    fun callSaleReportApi(fromDate: String, toDate: String, sellerId: Int? = null) {
+        viewModel.getSalesReport(fromDate, toDate, sellerId).observe(viewLifecycleOwner, ::handleReportResponse)
     }
 
     private fun handleReportResponse(response: NetworkStates<Response<BaseResponse<ReportData>>>) {

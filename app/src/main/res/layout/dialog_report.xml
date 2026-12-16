@@ -56,11 +56,37 @@
         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
         android:layout_width="match_parent"
         android:layout_height="50dp"
-        android:layout_marginBottom="24dp"
+        android:layout_marginBottom="16dp"
         android:text="@string/select_to_date"
         android:textAlignment="textStart"
         android:textColor="@color/black"
         app:icon="@android:drawable/ic_menu_my_calendar"
+        app:iconGravity="textStart"
+        app:iconTint="@color/primary"
+        app:strokeColor="@color/primary" />
+
+    <!-- Supplier filter: all suppliers unless one is picked (hidden on the supplier's own reports) -->
+    <TextView
+        android:id="@+id/tvSupplierLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
+        android:text="@string/supplier"
+        android:textColor="@color/dark"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSupplier"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginBottom="24dp"
+        android:text="@string/all_suppliers"
+        android:textAlignment="textStart"
+        android:textAllCaps="false"
+        android:textColor="@color/black"
+        app:icon="@android:drawable/ic_menu_myplaces"
         app:iconGravity="textStart"
         app:iconTint="@color/primary"
         app:strokeColor="@color/primary" />

@@ -25,6 +25,7 @@ import com.google.gson.Gson
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.text.SimpleDateFormat
 import java.util.Locale
+import com.example.unitedpoultry.util.formatQty
 
 
 class AdminRiderDetailsActivity : BaseActivity() {
@@ -261,15 +262,15 @@ class AdminRiderDetailsActivity : BaseActivity() {
                         val baseResponse = res.body() as BaseResponse<EggPickupData>?
                         baseResponse?.data?.let { data ->
                             // Update your TextViews with formatted values if needed
-                            binding.tvTotalPicked.text = data.total_picked.toString()
-                            binding.tvSold.text = data.total_sold.toString()
-                            binding.tvReturned.text = data.total_returned.toString()
+                            binding.tvTotalPicked.text = data.total_picked.formatQty()
+                            binding.tvSold.text = data.total_sold.formatQty()
+                            binding.tvReturned.text = data.total_returned.formatQty()
 
                             val totalPicked = data.total_picked
                             val totalSold = data.total_sold
 
                             val percentage = if (totalPicked > 0) {
-                                (totalSold * 100) / totalPicked
+                                ((totalSold * 100) / totalPicked).toInt()
                             } else {
                                 0
                             }

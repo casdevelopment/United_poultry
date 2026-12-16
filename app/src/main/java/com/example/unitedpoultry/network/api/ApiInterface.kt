@@ -35,6 +35,8 @@ import com.example.unitedpoultry.rider_home.model.DailyPaymentStatsData
 import com.example.unitedpoultry.rider_home.model.EggPickupData
 import com.example.unitedpoultry.rider_home.model.EggPickupRequest
 import com.example.unitedpoultry.rider_home.model.PickedToday
+import com.example.unitedpoultry.rider_home.model.PhysicalCashData
+import com.example.unitedpoultry.rider_home.model.PhysicalCashRequest
 import com.example.unitedpoultry.status_check.model.UserStatusResponse
 import com.example.unitedpoultry.waste_return.model.RiderReturnRequest
 import com.example.unitedpoultry.waste_return.model.RiderWasteRequest
@@ -93,6 +95,7 @@ interface ApiInterface {
         @Part("is_active") isActive: RequestBody? = null,
         @Part image: MultipartBody.Part? = null,
         @Part ("previous_balance") previousBalance: RequestBody? = null,
+        @Part("serial_number") serialNumber: RequestBody? = null,
     ): Response<BaseResponse<Any>>
 
 
@@ -115,6 +118,7 @@ interface ApiInterface {
         @Part image: MultipartBody.Part? = null,
         @Part("_method") method: RequestBody,
         @Part ("previous_balance") previousBalance: RequestBody? = null,
+        @Part("serial_number") serialNumber: RequestBody? = null,
     ): Response<BaseResponse<Any>>
 
 
@@ -274,6 +278,16 @@ interface ApiInterface {
     suspend fun ReturnOrExchangeSale(@Body request: ReturnOrExchangeRequest): Response<BaseResponse<Any>>
 
 
+    /** Today's rates and dozen rate for the supplier (view only). */
+    @GET("seller/rates")
+    suspend fun getSellerRates(): Response<BaseResponse<RateData>>
+
+    @GET("seller/physical-cash")
+    suspend fun getPhysicalCash(): Response<BaseResponse<PhysicalCashData>>
+
+    @POST("seller/physical-cash")
+    suspend fun savePhysicalCash(@Body request: PhysicalCashRequest): Response<BaseResponse<PhysicalCashData>>
+
     @GET("seller/dashboard/stats")
     suspend fun getDailyPaymentStats(): Response<BaseResponse<DailyPaymentStatsData>>
 
@@ -382,11 +396,21 @@ interface ApiInterface {
     @GET("seller/expenses/heads")
     suspend fun getExpenses(): Response<BaseResponse<ExpenseHeadData>>
 
+    /** Supplier's own reports; the server always uses the logged-in supplier. type = sales, shop-wise or inventory. */
+    @GET("seller/reports/{type}")
+    suspend fun getSellerReport(
+        @Path("type") type: String,
+        @Query("from_date") fromDate: String,
+        @Query("to_date") toDate: String,
+        @Query("format") format: String,
+    ): Response<BaseResponse<ReportData>>
+
     @GET("admin/reports/inventory")
     suspend fun getInventoryReport(
         @Query("from_date") fromDate: String,
         @Query("to_date") toDate: String,
         @Query("format") format: String,
+        @Query("seller_id") sellerId: Int? = null,
     ): Response<BaseResponse<ReportData>>
 
 
@@ -395,6 +419,7 @@ interface ApiInterface {
         @Query("from_date") fromDate: String,
         @Query("to_date") toDate: String,
         @Query("format") format: String,
+        @Query("seller_id") sellerId: Int? = null,
     ): Response<BaseResponse<ReportData>>
 
     @GET("admin/reports/shop-wise")
@@ -402,6 +427,7 @@ interface ApiInterface {
         @Query("from_date") fromDate: String,
         @Query("to_date") toDate: String,
         @Query("format") format: String,
+        @Query("seller_id") sellerId: Int? = null,
     ): Response<BaseResponse<ReportData>>
 
 }

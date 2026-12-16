@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.unitedpoultry.History.model.DamageItems
 import com.example.unitedpoultry.R
 import com.example.unitedpoultry.databinding.ItemDamageSaleHistoryBinding
+import com.example.unitedpoultry.util.formatQty
 
 
 class SaleHistoryDamageAdapter(
@@ -31,7 +32,7 @@ class SaleHistoryDamageAdapter(
         val item = items[position]
 
         holder.binding.tvProductName.text = item.product_name
-        holder.binding.tvQty.text = "Qty: ${item.qty}"
+        holder.binding.tvQty.text = "Qty: ${item.qty.formatQty()}"
         //holder.binding.tvTotalEggs.text = "Total Eggs: ${item.total_eggs}"
 
         val colorRes = when (type) {

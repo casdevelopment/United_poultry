@@ -23,10 +23,11 @@ class AddShopViewModel(private val repository: Repository) : ViewModel() {
         isActive: RequestBody? = null,
         image: MultipartBody.Part? = null,
         previousBalance: RequestBody? = null,
+        serialNumber: RequestBody? = null,
     ): LiveData<NetworkStates<Response<BaseResponse<Any>>>> = liveData(Dispatchers.IO) {
         emit(NetworkStates.loading(null))
         try {
-            val response = repository.addShop(name, contactPerson, phoneNumber, areaId, address, discount, isActive, image,previousBalance)
+            val response = repository.addShop(name, contactPerson, phoneNumber, areaId, address, discount, isActive, image,previousBalance, serialNumber)
             emit(NetworkStates.success(response))
         } catch (e: Exception) {
             emit(NetworkStates.error(null, e.message ?: "Something went wrong"))

@@ -8,9 +8,10 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.unitedpoultry.R
 import com.example.unitedpoultry.databinding.RiderDashboardTotalpickedBinding
+import com.example.unitedpoultry.util.formatQty
 
 class RiderHomeStatsAdapter :
-    ListAdapter<Pair<String, Int>, RiderHomeStatsAdapter.ViewHolder>(DiffCallback()) {
+    ListAdapter<Pair<String, Double>, RiderHomeStatsAdapter.ViewHolder>(DiffCallback()) {
 
     private var attachedRecyclerViewId: Int = -1
 
@@ -23,9 +24,9 @@ class RiderHomeStatsAdapter :
         val binding: RiderDashboardTotalpickedBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item: Pair<String, Int>) {
+        fun bind(item: Pair<String, Double>) {
             binding.tvProductName.text = item.first
-            binding.tvQuantity.text = item.second.toString()
+            binding.tvQuantity.text = item.second.formatQty()
 
             // Apply color based on which RecyclerView this adapter is attached to
             val colorRes = when (attachedRecyclerViewId) {
@@ -62,15 +63,15 @@ class RiderHomeStatsAdapter :
         holder.bind(getItem(position))
     }
 
-    class DiffCallback : DiffUtil.ItemCallback<Pair<String, Int>>() {
+    class DiffCallback : DiffUtil.ItemCallback<Pair<String, Double>>() {
         override fun areItemsTheSame(
-            oldItem: Pair<String, Int>,
-            newItem: Pair<String, Int>
+            oldItem: Pair<String, Double>,
+            newItem: Pair<String, Double>
         ) = oldItem.first == newItem.first
 
         override fun areContentsTheSame(
-            oldItem: Pair<String, Int>,
-            newItem: Pair<String, Int>
+            oldItem: Pair<String, Double>,
+            newItem: Pair<String, Double>
         ) = oldItem == newItem
     }
 }

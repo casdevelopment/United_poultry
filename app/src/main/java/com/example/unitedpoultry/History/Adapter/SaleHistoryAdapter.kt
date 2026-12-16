@@ -5,6 +5,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.unitedpoultry.History.model.SaleItems
 import com.example.unitedpoultry.databinding.ItemSaleHistoryBinding
+import com.example.unitedpoultry.util.formatQty
 
 
 class SaleHistoryAdapter(
@@ -27,7 +28,7 @@ class SaleHistoryAdapter(
         val item = items[position]
 
         holder.binding.tvProductName.text = item.product_name
-        holder.binding.tvQty.text = "Qty: ${item.qty}"
+        holder.binding.tvQty.text = "Qty: ${item.qty.formatQty()}"
     //    holder.binding.tvEggs.text = "Eggs: ${item.total_eggs}"
         holder.binding.tvPrice.text = "Rs ${item.price}"
      //   holder.binding.tvLineTotal.text = "Total: ${item.line_total}"

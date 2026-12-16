@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 
 import com.example.unitedpoultry.AdminShopModule.model.ShopModel
+import com.example.unitedpoultry.AdminShopModule.model.displayName
 import com.example.unitedpoultry.Collection.CollectionformActivity
 import com.example.unitedpoultry.NewSale.SaleFormActivity
 import com.example.unitedpoultry.R
@@ -46,7 +47,7 @@ class RiderShopListAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = filteredList[position]
 
-        holder.tvName.text = item.name
+        holder.tvName.text = item.displayName(holder.itemView.context)
         holder.tvAddress.text = item.address
         holder.tvCashIn.text = "Rs ${item.cash_in}"
         holder.tvBorrowed.text = "Rs ${item.borrowed}"

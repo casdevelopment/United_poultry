@@ -7,6 +7,7 @@ import com.example.unitedpoultry.History.model.SaleItem
 import com.example.unitedpoultry.NewSale.model.Sale
 
 import com.example.unitedpoultry.databinding.ItemSaleProductBinding
+import com.example.unitedpoultry.util.formatQty
 
 class SaleItemsAdapter(
     private val items: List<Sale>
@@ -26,7 +27,7 @@ class SaleItemsAdapter(
         with(holder.binding) {
             tvProductName.text = item.product_name
             tvPacking.text = item.packing
-            tvQuantity.text = "Qty: ${item.qty}"
+            tvQuantity.text = "Qty: ${item.qty.formatQty()}"
             tvPrice.text = "Rs ${item.price}  per ${item.product_name}"
 
             tvLineTotal.text = "Rs ${item.line_total}"

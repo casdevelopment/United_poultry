@@ -1,6 +1,7 @@
 package com.example.unitedpoultry.RiderDashBoard.fragments
 
 import com.example.unitedpoultry.util.LanguageHelper
+import com.example.unitedpoultry.AdminDashBoard.viewmodel.ReportViewModel
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -34,6 +35,7 @@ class ProfileFragment : Fragment() {
     private lateinit var binding: FragmentProfileBinding
     private val sessionManager: SessionManager by inject()
     private val ViewModel4: UserStatusViewModel by viewModel()
+    private val reportViewModel: ReportViewModel by viewModel()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -142,6 +144,10 @@ class ProfileFragment : Fragment() {
         binding.changePasswordCard.setOnClickListener {
             val intent = Intent(requireContext(), ChangePasswordActivity::class.java)
             startActivity(intent)
+        }
+
+        binding.myReportsCard.setOnClickListener {
+            SupplierReportsDialog(this, reportViewModel).show()
         }
 
         binding.appSettingsCard.setOnClickListener {

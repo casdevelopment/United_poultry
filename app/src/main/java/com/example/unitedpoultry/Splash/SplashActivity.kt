@@ -83,6 +83,7 @@ class SplashActivity :  BaseActivity() {
         if (sessionManager.isLoggedIn()) {
             // setting token
             AppConstants.AUTH_TOKEN = sessionManager.getToken().toString()
+            Log.v("AUTH_TOKEN ","AppConstants.AUTH_TOKEN  "+AppConstants.AUTH_TOKEN )
 
             //  getting user info
             AppConstants.userData = Gson().fromJson( sessionManager.getUserInfo(), LoginResponseModel::class.java)

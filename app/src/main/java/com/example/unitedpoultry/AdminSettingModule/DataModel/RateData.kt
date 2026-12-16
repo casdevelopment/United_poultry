@@ -8,11 +8,12 @@ data class RateData(
     val pagination:  PaginationData?=null,
     val date:  String ?=null,
     val rates:  List<TodayRateItem>?,
-
+    val dozen_rate: Double? = null,
 )
 data class HistoryData(
     val date: String?,
-    val rates: List<RatesData>?
+    val rates: List<RatesData>?,
+    val dozen_rate: Double? = null
 )
 
 data class RatesData(
@@ -44,7 +45,8 @@ data class TodayRateItem(
 data class UpdateRateModel(
     var date:  String,
     var rates:   List<UpdateRateItem>? ?=null,
-
+    // Left out of the request when null (Gson skips nulls), so the server keeps the current dozen rate
+    var dozen_rate: Double? = null,
     ){
     // Optional secondary constructor for empty initialization
     constructor() : this("", null)

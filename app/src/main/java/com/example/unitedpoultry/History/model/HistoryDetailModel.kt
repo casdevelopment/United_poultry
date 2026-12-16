@@ -15,7 +15,8 @@ data class CollectionHistory(
     val previous_balance: Int,
     val remaining_balance: Int,
     val collected_at: String,
-    val seller_id: Int
+    val seller_id: Int,
+    val dozen_rate: String? = null
 )
 
 data class ExpenseItem(
@@ -68,8 +69,8 @@ data class SaleItems(
     val product_name: String,
     val packing: String,
     val eggs_count: Int,
-    val total_eggs: Int,
-    val qty: Int,
+    val total_eggs: Double,
+    val qty: Double,
     val price: String,
     val line_total: String
 )
@@ -84,8 +85,8 @@ data class DamageEggs(
 data class DamageItems(
     val product_id: Int,
     val product_name: String,
-    val qty: Int,
-    val total_eggs: Int,
+    val qty: Double,
+    val total_eggs: Double,
 )
 
 

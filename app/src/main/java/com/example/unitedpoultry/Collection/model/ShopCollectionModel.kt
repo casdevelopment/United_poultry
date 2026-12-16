@@ -20,5 +20,6 @@ data class CollectionResponse(
     val previous_balance: String,
     val remaining_balance: String,
     val collected_at: String,
-    val seller_id: Int
+    val seller_id: Int,
+    val dozen_rate: String? = null
 )

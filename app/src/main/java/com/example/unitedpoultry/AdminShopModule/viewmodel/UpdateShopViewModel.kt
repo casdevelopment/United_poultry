@@ -19,14 +19,15 @@ class UpdateShopViewModel(private val repository: Repository) : ViewModel() {
         isActive: RequestBody? = null,
         image: MultipartBody.Part? = null,
         method: RequestBody,
-        previousBalance: RequestBody? = null
+        previousBalance: RequestBody? = null,
+        serialNumber: RequestBody? = null
     ) = liveData {
         emit(NetworkStates.loading(null))
         try {
             emit(NetworkStates.success(
                 repository.updateShop(
                     shopId, name, contactPerson, phoneNumber,
-                    address, discount, isActive, image , method,previousBalance
+                    address, discount, isActive, image , method,previousBalance, serialNumber
                 )
             ))
         } catch (e: Exception) {

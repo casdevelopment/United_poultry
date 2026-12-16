@@ -27,6 +27,8 @@ import com.example.unitedpoultry.NewSale.model.Damage
 import com.example.unitedpoultry.NewSale.model.DamageEggsRequest
 import com.example.unitedpoultry.NewSale.model.LiquidItem
 import com.example.unitedpoultry.NewSale.model.QtyRequest
+import com.example.unitedpoultry.util.toJsonNumber
+import com.example.unitedpoultry.util.asRupees
 import com.example.unitedpoultry.NewSale.model.RiderProductUI
 import com.example.unitedpoultry.NewSale.viewmodel.GetRiderProductViewModel
 import com.example.unitedpoultry.NewSale.viewmodel.RiderNewSaleViewModel
@@ -57,7 +59,7 @@ class SaleFormActivity : BaseActivity() {
     private val saleViewModel: RiderNewSaleViewModel by viewModel()
 
 
-    private val quantityMap = mutableMapOf<Int, Int>()
+    private val quantityMap = mutableMapOf<Int, Double>()
     private var productList = listOf<RiderProductUI>()
     private var discountPerPetti: Double = 0.0
 
@@ -197,7 +199,18 @@ class SaleFormActivity : BaseActivity() {
     override fun onResume() {
         super.onResume()
         loadProducts()
+        loadDozenRate()
         //loadAllProducts()
+    }
+
+    /** Shows today's dozen rate; the server applies it to the sale itself. Quiet: the row stays hidden on failure. */
+    private fun loadDozenRate() {
+        viewModel.getTodayRates().observe(this) { response ->
+            if (response.status != Status.SUCCESS) return@observe
+            val dozenRate = response.data?.body()?.data?.dozen_rate ?: return@observe
+            binding.tvSaleDozenRate.text = dozenRate.asRupees()
+            binding.dozenRateRow.visibility = View.VISIBLE
+        }
     }
 
     private fun setupRecycler() {
@@ -247,7 +260,7 @@ class SaleFormActivity : BaseActivity() {
 
                             val totalTrayQtyInStock = remainingMap.entries.find {
                                 it.key.equals("Tray", ignoreCase = true)
-                            }?.value ?: 0
+                            }?.value ?: 0.0
 
 
                             if (totalTrayQtyInStock > 11) {
@@ -274,7 +287,7 @@ class SaleFormActivity : BaseActivity() {
                                         )
                                     )
                                 }
-                            } else if (totalTrayQtyInStock in 1..11 && trayProduct != null) {
+                            } else if (totalTrayQtyInStock >= 1 && totalTrayQtyInStock <= 11 && trayProduct != null) {
 
                                 uiProductsList.add(
                                     RiderProductUI(
@@ -291,7 +304,7 @@ class SaleFormActivity : BaseActivity() {
                                 .forEach { product ->
                                     val remainingQty = remainingMap.entries.find {
                                         it.key.equals(product.name, ignoreCase = true)
-                                    }?.value ?: 0
+                                    }?.value ?: 0.0
 
                                     if (remainingQty > 0) {
                                         uiProductsList.add(
@@ -413,7 +426,7 @@ class SaleFormActivity : BaseActivity() {
 //    }
 
 
-    private fun updateTotal(subtotal: Double, totalEggs: Int) {
+    private fun updateTotal(subtotal: Double, totalEggs: Double) {
 
         val pettiProduct = productList.find { it.name.contains("Petti", ignoreCase = true) }
         val trayProduct = productList.find { it.name.contains("Tray", ignoreCase = true) }
@@ -421,8 +434,8 @@ class SaleFormActivity : BaseActivity() {
         val pettiId = pettiProduct?.id
         val trayId = trayProduct?.id
 
-        val pettiQty = if (pettiId != null) quantityMap[pettiId] ?: 0 else 0
-        val trayQty = if (trayId != null) quantityMap[trayId] ?: 0 else 0
+        val pettiQty = if (pettiId != null) quantityMap[pettiId] ?: 0.0 else 0.0
+        val trayQty = if (trayId != null) quantityMap[trayId] ?: 0.0 else 0.0
 
         val totalPettiDiscount = pettiQty * discountPerPetti
         val totalTrayDiscount = trayQty * (discountPerPetti / 12.0)
@@ -645,12 +658,13 @@ class SaleFormActivity : BaseActivity() {
     }
 
 
-    private fun buildItemsList(): List<Map<String, Int>> {
-        var pettiQty = 0
-        var trayQty = 0
+    /** Sale items for the API. Whole quantities go as integers (24), decimals as they are (4.5). */
+    private fun buildItemsList(): List<Map<String, Any>> {
+        var pettiQty = 0.0
+        var trayQty = 0.0
         var realTrayProductId: Int? = null
 
-        val itemsList = mutableListOf<Map<String, Int>>()
+        val itemsList = mutableListOf<Map<String, Any>>()
 
 
         quantityMap.forEach { (productId, qty) ->
@@ -672,7 +686,7 @@ class SaleFormActivity : BaseActivity() {
                         itemsList.add(
                             mapOf(
                                 "product_id" to productId,
-                                "qty" to qty
+                                "qty" to qty.toJsonNumber()
                             )
                         )
                     }
@@ -693,7 +707,7 @@ class SaleFormActivity : BaseActivity() {
                 0,
                 mapOf(
                     "product_id" to targetTrayId,
-                    "qty" to totalTrays
+                    "qty" to totalTrays.toJsonNumber()
                 )
             )
         }

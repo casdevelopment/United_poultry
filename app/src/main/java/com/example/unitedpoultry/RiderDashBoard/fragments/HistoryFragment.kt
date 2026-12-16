@@ -20,6 +20,9 @@ import com.example.unitedpoultry.rider_home.model.PickedTodayProduct
 import com.example.unitedpoultry.util.AppUtil
 import com.example.unitedpoultry.util.showToast
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import com.example.unitedpoultry.util.convertTraysToPettiAndTrays
+import com.example.unitedpoultry.util.asRupees
+import com.example.unitedpoultry.util.formatQty
 
 class HistoryFragment : Fragment() {
 
@@ -217,12 +220,18 @@ class HistoryFragment : Fragment() {
                         body?.summary?.let { summary ->
 
 
-                            binding.tvCashIn.text = "Rs ${summary.total_cash_in}"
+                            // "Total Sales": the new total_sales field, or total_cash_in (same value) from the old server
+                            binding.tvCashIn.text = "Rs ${(summary.total_sales ?: summary.total_cash_in).formatQty()}"
                             //  binding.tvTotalTransactions.text = summary.transactions_count.toString()
                             binding.tvTotalRepaid.text = "Rs ${summary.total_repaid}"
                             binding.tvTotalBorrowed.text = "Rs ${summary.borrowed}"
 
                             binding.tvTotalExpense.text = "Rs ${summary.total_expenses}"
+
+                            binding.tvTotalCash.text = summary.total_cash.asRupees()
+                            binding.tvUdharWasul.text = summary.udhar_wasul.asRupees()
+                            binding.tvPhysicalCash.text = summary.physical_cash.asRupees()
+                            binding.tvCashDifference.text = summary.cash_difference.asRupees()
 
 
                         }
@@ -263,7 +272,7 @@ class HistoryFragment : Fragment() {
         val expireList = convertTraysToPettiAndTrays(rawExpireList)
         val returnList = convertTraysToPettiAndTrays(rawReturnList)
 
-        binding.tvLiquidQuantity.text = data.liquid.kg.toString()
+        binding.tvLiquidQuantity.text = data.liquid.kg.formatQty()
 
         expireAdapter.submitList(expireList)
         returnAdapter.submitList(returnList)
@@ -273,31 +282,6 @@ class HistoryFragment : Fragment() {
     }
 
 
-    private fun convertTraysToPettiAndTrays(list: List<Pair<String, Int>>): List<Pair<String, Int>> {
-        val result = mutableListOf<Pair<String, Int>>()
-        var pettiCount = 0
-
-        for ((key, count) in list) {
-            if (count <= 0) continue
-
-            if (key.contains("tray", ignoreCase = true)) {
-                pettiCount += count / 12
-                val remainingTrays = count % 12
-
-                if (remainingTrays > 0) {
-                    result.add(key to remainingTrays)
-                }
-            } else {
-                result.add(key to count)
-            }
-        }
-
-        if (pettiCount > 0) {
-            result.add(0, "Petti" to pettiCount)
-        }
-
-        return result
-    }
 
 
 

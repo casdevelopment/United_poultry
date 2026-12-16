@@ -13,7 +13,8 @@ data class ShopDetailsResponseModel(
     val discount_per_petti: String,
     val previous_balance: String,
     val is_active: Boolean,
-    val area: AreaModel?
+    val area: AreaModel?,
+    val serial_number: Int? = null
 )
 
 data class ShopDetailsResponse(

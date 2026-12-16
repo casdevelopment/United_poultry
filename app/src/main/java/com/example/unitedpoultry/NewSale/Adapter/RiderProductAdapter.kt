@@ -39,7 +39,7 @@ class RiderProductAdapter(
         holder.binding.etQuantity.addTextChangedListener {
 
             val enteredQty = it.toString().toIntOrNull() ?: 0
-            val qty = enteredQty.coerceAtMost(product.remainingQty)
+            val qty = enteredQty.coerceAtMost(product.remainingQty.toInt())
 
             if (qty != enteredQty) {
                 holder.binding.etQuantity.setText(qty.toString())

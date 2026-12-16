@@ -35,8 +35,8 @@ data class Sale(
     val product_name: String,
     val packing: String,
     val eggs_count: Int,
-    val total_eggs: Int,
-    val qty: Int,
+    val total_eggs: Double,
+    val qty: Double,
     val price: String,
     val line_total: String
 )
